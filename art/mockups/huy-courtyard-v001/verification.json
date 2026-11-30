@@ -1,0 +1,11 @@
+{
+  "sevenImagesLoaded": true,
+  "sixExpressionButtonsPassed": true,
+  "identicalSpriteElementBounds": true,
+  "textInputSafeAndFunctional": true,
+  "dialogueToggleAndResetPassed": true,
+  "sizeAndPositionControlsPassed": true,
+  "autoCyclePassed": true,
+  "mobileHasNoHorizontalOverflow": true,
+  "note": "DOM bounds match; individual source PNG pixels may differ outside the face."
+}

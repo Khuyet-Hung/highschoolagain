@@ -1,0 +1,106 @@
+import { readFile } from 'node:fs/promises'
+import { test, expect } from '@playwright/test'
+
+async function openSaves(page: import('@playwright/test').Page) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
+}
+function manual(page: import('@playwright/test').Page, index: number) { return page.getByRole('article', { name: `Ô thủ công ${index}`, exact: true }) }
+function auto(page: import('@playwright/test').Page, index: number) { return page.getByRole('article', { name: `Ô tự động ${index}`, exact: true }) }
+
+test('manual/auto saves survive reload, restore a pre-event scene and export/import files', async ({ page }) => {
+  await openSaves(page)
+  await expect(page.getByRole('region', { name: '10 ô lưu thủ công' }).getByRole('article')).toHaveCount(10)
+  await expect(page.getByRole('region', { name: '3 ô tự động lưu' }).getByRole('article')).toHaveCount(3)
+  await manual(page, 1).getByRole('button', { name: 'Lưu', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Đã lưu ô thủ công 1')
+  await page.getByRole('button', { name: 'Hoàn tất hoạt động · 5 phút', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toHaveText('Đang chạy: DEV-EVT-FIRST')
+  await expect(manual(page, 1).getByRole('button', { name: 'Lưu', exact: true })).toBeDisabled()
+  await expect(auto(page, 1)).toContainText('22:00')
+  const finish = async (id: string) => {
+    await expect(page.getByTestId('save-active')).toHaveText(`Đang chạy: ${id}`)
+    await expect(page.locator('.advance')).toBeEnabled()
+    await page.locator('.advance').click()
+    await expect(page.locator('.scene')).toHaveAttribute('data-phase', 'waiting')
+    await page.locator('.advance').click()
+  }
+  await finish('DEV-EVT-FIRST')
+  await expect(page.getByTestId('save-active')).toHaveText('Đang chạy: DEV-EVT-NEXT')
+  await auto(page, 1).getByRole('button', { name: 'Tải', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toHaveText('Đang chạy: DEV-EVT-FIRST')
+  await expect(page.locator('.scene')).toHaveAttribute('data-phase', 'typing')
+  await expect(page.getByTestId('save-world')).toContainText('Quan hệ 0 · Cờ Tắt')
+  for (const id of ['DEV-EVT-FIRST', 'DEV-EVT-NEXT', 'DEV-EVT-VISIT', 'DEV-EVT-DAILY']) await finish(id)
+  await expect(page.getByTestId('save-active')).toHaveText('Tự do tại địa điểm')
+  await expect(auto(page, 2)).toContainText('22:00')
+  await manual(page, 2).getByRole('button', { name: 'Lưu', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Đã lưu ô thủ công 2')
+  const downloading = page.waitForEvent('download')
+  await manual(page, 2).getByRole('button', { name: 'Xuất tệp', exact: true }).click()
+  const download = await downloading
+  const json = await readFile((await download.path())!, 'utf8')
+  expect(JSON.parse(json).snapshot.eventProgress.history['DEV-EVT-FIRST'].count).toBe(1)
+  await expect(page.getByRole('status')).toContainText('Đã xuất tệp')
+  await page.getByLabel('Nhập vào ô thủ công').selectOption('3')
+  await page.getByLabel('Chọn tệp lưu JSON').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(json) })
+  await expect(page.getByRole('status')).toContainText('Đã nhập vào ô thủ công 3')
+  await page.reload()
+  await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
+  await expect(manual(page, 1)).not.toContainText('Trống')
+  await manual(page, 3).getByRole('button', { name: 'Tải', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Đã tải ô 3')
+  await expect(page.getByTestId('save-world')).toContainText('Quan hệ 1 · Cờ Bật')
+  await expect(page.getByTestId('save-active')).toHaveText('Tự do tại địa điểm')
+  await page.screenshot({ path: 'test-results/save-slots.png', fullPage: true })
+  await page.getByLabel('Chọn tệp lưu JSON').setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{broken') })
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByTestId('save-world')).toContainText('Quan hệ 1 · Cờ Bật')
+})
+
+test('protected minigame checkpoint restores after abort and page reload', async ({ page }) => {
+  await openSaves(page)
+  await page.getByRole('button', { name: 'Bắt đầu lượt thử minigame', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toContainText('bảo vệ ô tự động 1')
+  await expect(auto(page, 1)).toContainText('Được bảo vệ')
+  await expect(manual(page, 1).getByRole('button', { name: 'Lưu', exact: true })).toBeDisabled()
+  await page.getByRole('button', { name: 'Thoát lượt thử', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toHaveText('Tự do tại địa điểm')
+  await expect(page.getByTestId('save-world')).toContainText('21:55')
+  await page.getByRole('button', { name: 'Bắt đầu lượt thử minigame', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toContainText('bảo vệ ô tự động 2')
+  await page.reload()
+  await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
+  await expect(page.getByTestId('save-active')).toHaveText('Tự do tại địa điểm')
+  await expect(auto(page, 2)).not.toContainText('Được bảo vệ')
+  await page.getByRole('button', { name: 'Bắt đầu lượt thử minigame', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toContainText('bảo vệ ô tự động 3')
+  await page.getByRole('button', { name: 'Hoàn tất lượt thử · 5 phút, +1 quan hệ', exact: true }).click()
+  await expect(page.getByTestId('save-world')).toContainText('22:00')
+  await expect(page.getByTestId('save-world')).toContainText('Quan hệ 1')
+  await expect(page.getByTestId('save-active')).toHaveText('Đang chạy: DEV-EVT-FIRST')
+})
+
+test('a failed IndexedDB write does not advance the game and can be retried', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = IDBObjectStore.prototype.put
+    Object.assign(window, { failSaveWrite: true })
+    IDBObjectStore.prototype.put = function (...args) {
+      if (this.name === 'slots' && (window as unknown as { failSaveWrite: boolean }).failSaveWrite) throw new DOMException('Quota full', 'QuotaExceededError')
+      return original.apply(this, args)
+    }
+  })
+  await openSaves(page)
+  await page.getByRole('button', { name: 'Hoàn tất hoạt động · 5 phút', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Quota full')
+  await expect(page.getByTestId('save-world')).toContainText('21:55')
+  await expect(page.getByTestId('save-active')).toHaveText('Tự do tại địa điểm')
+  await page.evaluate(() => Object.assign(window, { failSaveWrite: false }))
+  await page.getByRole('button', { name: 'Thử lại thao tác', exact: true }).click()
+  await expect(page.getByTestId('save-active')).toHaveText('Đang chạy: DEV-EVT-FIRST')
+  await expect(page.getByTestId('save-world')).toContainText('22:00')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})

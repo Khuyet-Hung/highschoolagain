@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quản lý cốt truyện"
+  short_description: "Quản lý ghi chú, nhân quả và graph cốt truyện"
+  default_prompt: "Dùng $story-management để rà soát quan hệ nhân quả và ghi chú cốt truyện trong phạm vi tôi yêu cầu."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đặc tả kỹ thuật visual novel"
+  short_description: "Tạo và rà soát đặc tả chạy cảnh, sự kiện visual novel"
+  default_prompt: "Dùng $vn-technical-spec để tạo hoặc cập nhật đặc tả kỹ thuật cho sự kiện tôi chỉ định, theo kịch bản và các quy tắc đã chốt của dự án."

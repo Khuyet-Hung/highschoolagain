@@ -1,0 +1,4 @@
+interface:
+  display_name: "VN Game Art"
+  short_description: "Tạo ảnh màu nước đồng bộ cho game visual novel"
+  default_prompt: "Dùng $vn-game-art để tạo ảnh cho game theo phong cách và ảnh tham chiếu của dự án."

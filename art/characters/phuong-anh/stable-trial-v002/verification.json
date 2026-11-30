@@ -1,0 +1,12 @@
+﻿{
+    "RemovedExteriorAlphaPixels":  0,
+    "ChangedFacePixels":  28054,
+    "OutsideFaceMatchesCleanNeutral":  true,
+    "AlphaMatchesCleanNeutral":  true,
+    "SourceHashes":  [
+                         "96523AC92EDC8424821D2D6E7F1A9CCC3A76CD3C80D71865BA39A59C4200E053",
+                         "C879F8BBAE720BFE679418AC614F9866DCC17195157C4F2F3185D514F2535BD0"
+                     ],
+    "Width":  1024,
+    "Height":  1536
+}

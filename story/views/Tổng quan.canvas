@@ -1,0 +1,459 @@
+{
+	"nodes": [
+		{
+			"id": "overview-guide",
+			"type": "text",
+			"text": "# Tổng quan cốt truyện\n10 nhân vật, 6 đề cương. Ngày tập trung: EVT-003 → EVT-004; chỉ nhánh ở lại qua EVT-005, rồi hội tụ ở EVT-006.\nEVT-006: thầy giới thiệu, hỏi giữ chỗ; Huy hưởng ứng, lớp náo nhiệt. Dặn lịch khai giảng cuối buổi rồi ra về. Huy chưa trực tiếp làm quen Hưng. Hai ngày sau: EVT-001 (dặn có mặt 7:30), rồi EVT-002 khi đã quen Huy.\nKý ức xem ảnh chỉ thuộc nhánh ở lại. Chưa tiết lộ chuyện gia đình thầy; tình cảm Phương Anh tùy chọn.",
+			"x": 0,
+			"y": -260,
+			"width": 940,
+			"height": 200
+		},
+		{
+			"id": "overview-start",
+			"type": "file",
+			"file": "Bắt đầu.md",
+			"x": 0,
+			"y": 0,
+			"width": 940,
+			"height": 300
+		},
+		{
+			"id": "overview-characters",
+			"type": "file",
+			"file": "characters/Nhân vật.md",
+			"x": 0,
+			"y": 380,
+			"width": 440,
+			"height": 340,
+			"color": "4"
+		},
+		{
+			"id": "overview-arcs",
+			"type": "file",
+			"file": "arcs/Tuyến truyện.md",
+			"x": 500,
+			"y": 380,
+			"width": 440,
+			"height": 340,
+			"color": "5"
+		},
+		{
+			"id": "overview-events",
+			"type": "file",
+			"file": "events/Sự kiện.md",
+			"x": 0,
+			"y": 800,
+			"width": 440,
+			"height": 340,
+			"color": "2"
+		},
+		{
+			"id": "overview-facts",
+			"type": "file",
+			"file": "facts/Sự thật và bí mật.md",
+			"x": 500,
+			"y": 800,
+			"width": 440,
+			"height": 340,
+			"color": "6"
+		},
+		{
+			"id": "chr-001",
+			"type": "file",
+			"file": "characters/CHR-001.md",
+			"x": 1800,
+			"y": 380,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-002",
+			"type": "file",
+			"file": "characters/CHR-002.md",
+			"x": 1200,
+			"y": 0,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-003",
+			"type": "file",
+			"file": "characters/CHR-003.md",
+			"x": 1560,
+			"y": 0,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-004",
+			"type": "file",
+			"file": "characters/CHR-004.md",
+			"x": 1920,
+			"y": 0,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-005",
+			"type": "file",
+			"file": "characters/CHR-005.md",
+			"x": 2280,
+			"y": 0,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-006",
+			"type": "file",
+			"file": "characters/CHR-006.md",
+			"x": 1200,
+			"y": 800,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-007",
+			"type": "file",
+			"file": "characters/CHR-007.md",
+			"x": 1560,
+			"y": 800,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-008",
+			"type": "file",
+			"file": "characters/CHR-008.md",
+			"x": 1920,
+			"y": 800,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "chr-009",
+			"type": "file",
+			"file": "characters/CHR-009.md",
+			"x": 2640,
+			"y": 380,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "evt-001",
+			"type": "file",
+			"file": "events/EVT-001.md",
+			"x": 1200,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "evt-002",
+			"type": "file",
+			"file": "events/EVT-002.md",
+			"x": 2310,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "chr-010",
+			"type": "file",
+			"file": "characters/CHR-010.md",
+			"x": 3040,
+			"y": 380,
+			"width": 340,
+			"height": 300
+		},
+		{
+			"id": "evt-003",
+			"type": "file",
+			"file": "events/EVT-003.md",
+			"x": 3100,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "evt-004",
+			"type": "file",
+			"file": "events/EVT-004.md",
+			"x": 3900,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "evt-005",
+			"type": "file",
+			"file": "events/EVT-005.md",
+			"x": 4700,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "evt-006",
+			"type": "file",
+			"file": "events/EVT-006.md",
+			"x": 5500,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		}
+	],
+	"edges": [
+		{
+			"id": "rel-hung-002",
+			"fromNode": "chr-001",
+			"fromSide": "left",
+			"toNode": "chr-002",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Bạn thân nam"
+		},
+		{
+			"id": "rel-hung-003",
+			"fromNode": "chr-001",
+			"fromSide": "top",
+			"toNode": "chr-003",
+			"toSide": "bottom",
+			"toEnd": "none",
+			"label": "Bạn thân nam"
+		},
+		{
+			"id": "rel-hung-004",
+			"fromNode": "chr-001",
+			"fromSide": "top",
+			"toNode": "chr-004",
+			"toSide": "bottom",
+			"toEnd": "none",
+			"label": "Bạn thân nữ"
+		},
+		{
+			"id": "rel-hung-005",
+			"fromNode": "chr-001",
+			"fromSide": "right",
+			"toNode": "chr-005",
+			"toSide": "left",
+			"toEnd": "none",
+			"label": "Bạn thân nữ"
+		},
+		{
+			"id": "rel-hung-006",
+			"fromNode": "chr-001",
+			"fromSide": "left",
+			"toNode": "chr-006",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Ba"
+		},
+		{
+			"id": "rel-hung-007",
+			"fromNode": "chr-001",
+			"fromSide": "bottom",
+			"toNode": "chr-007",
+			"toSide": "top",
+			"toEnd": "none",
+			"label": "Mẹ"
+		},
+		{
+			"id": "rel-hung-008",
+			"fromNode": "chr-001",
+			"fromSide": "bottom",
+			"toNode": "chr-008",
+			"toSide": "top",
+			"toEnd": "none",
+			"label": "Em gái"
+		},
+		{
+			"id": "rel-hung-009",
+			"fromNode": "chr-001",
+			"fromSide": "right",
+			"toNode": "chr-009",
+			"toSide": "left",
+			"toEnd": "none",
+			"label": "Dạy Toán, chủ nhiệm 10C10"
+		},
+		{
+			"id": "rel-evt001-hung",
+			"fromNode": "evt-001",
+			"fromSide": "right",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Tham gia: Hưng"
+		},
+		{
+			"id": "rel-evt001-huy",
+			"fromNode": "evt-001",
+			"fromSide": "bottom",
+			"toNode": "chr-003",
+			"toSide": "top",
+			"toEnd": "none",
+			"label": "Tham gia: Huy"
+		},
+		{
+			"id": "requires-evt001-evt002",
+			"fromNode": "evt-001",
+			"fromSide": "right",
+			"toNode": "evt-002",
+			"toSide": "left",
+			"label": "Cần trước: đã quen nhau"
+		},
+		{
+			"id": "rel-evt002-hung",
+			"fromNode": "evt-002",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Tham gia: Hưng"
+		},
+		{
+			"id": "rel-evt002-huy",
+			"fromNode": "evt-002",
+			"fromSide": "left",
+			"toNode": "chr-003",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Tham gia: Huy"
+		},
+		{
+			"id": "rel-hung-010",
+			"fromNode": "chr-001",
+			"fromSide": "right",
+			"toNode": "chr-010",
+			"toSide": "left",
+			"label": "Hưng rung động; tình cảm về sau tùy chọn"
+		},
+		{
+			"id": "rel-evt003-hung",
+			"fromNode": "evt-003",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Hưng nhìn từ xa, rung động"
+		},
+		{
+			"id": "rel-evt003-phuonganh",
+			"fromNode": "evt-003",
+			"fromSide": "bottom",
+			"toNode": "chr-010",
+			"toSide": "top",
+			"toEnd": "none",
+			"label": "Được nhìn thấy; chưa biết Hưng"
+		},
+		{
+			"id": "requires-evt003-evt004",
+			"fromNode": "evt-003",
+			"fromSide": "right",
+			"toNode": "evt-004",
+			"toSide": "left",
+			"label": "Cần trước: vừa nhìn Phương Anh, còn ngẩn ngơ"
+		},
+		{
+			"id": "rel-evt004-hung",
+			"fromNode": "evt-004",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Chọn đi theo hoặc ở lại; biết chủ nhiệm khi tập trung"
+		},
+		{
+			"id": "rel-evt004-thayxuan",
+			"fromNode": "evt-004",
+			"fromSide": "bottom",
+			"toNode": "chr-009",
+			"toSide": "top",
+			"toEnd": "none",
+			"label": "Ngỏ ý dẫn đường; sau đó giới thiệu chủ nhiệm"
+		},
+		{
+			"id": "requires-evt004-evt005",
+			"fromNode": "evt-004",
+			"fromSide": "right",
+			"toNode": "evt-005",
+			"toSide": "left",
+			"label": "Chỉ nhánh ở lại; trước đoạn giới thiệu chủ nhiệm"
+		},
+		{
+			"id": "rel-evt005-hung",
+			"fromNode": "evt-005",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Khám phá khu lưu dấu, xem ảnh"
+		},
+		{
+			"id": "rel-evt005-thayxuan",
+			"fromNode": "evt-005",
+			"fromSide": "bottom",
+			"toNode": "chr-009",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Trong ảnh cũ: cười rất tươi"
+		},
+		{
+			"id": "requires-evt004-evt006",
+			"fromNode": "evt-004",
+			"fromSide": "bottom",
+			"toNode": "evt-006",
+			"toSide": "bottom",
+			"label": "Đi theo: đến lớp; ở lại: qua EVT-005 rồi đến lớp"
+		},
+		{
+			"id": "requires-evt005-evt006",
+			"fromNode": "evt-005",
+			"fromSide": "right",
+			"toNode": "evt-006",
+			"toSide": "left",
+			"label": "Chỉ nhánh ở lại: xem ảnh rồi vào lớp"
+		},
+		{
+			"id": "time-evt006-evt001",
+			"fromNode": "evt-006",
+			"fromSide": "top",
+			"toNode": "evt-001",
+			"toSide": "top",
+			"label": "Hai ngày sau: khai giảng (quan hệ thời gian)"
+		},
+		{
+			"id": "rel-evt006-hung",
+			"fromNode": "evt-006",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Chọn bàn nhìn ra biển, biết thầy chủ nhiệm"
+		},
+		{
+			"id": "rel-evt006-thayxuan",
+			"fromNode": "evt-006",
+			"fromSide": "bottom",
+			"toNode": "chr-009",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Giới thiệu, hỏi giữ chỗ; cuối buổi dặn lịch rồi cho về"
+		},
+		{
+			"id": "rel-evt006-huy",
+			"fromNode": "evt-006",
+			"fromSide": "bottom",
+			"toNode": "chr-003",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Dõng dạc đồng ý giữ chỗ, lớp cười và góp ý"
+		}
+	]
+}
