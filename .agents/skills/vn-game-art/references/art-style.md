@@ -24,7 +24,7 @@ Người dùng chọn cả tạo hình manga và chất màu nước của ảnh
 
 Mẫu cảnh hội thoại đã duyệt: `art/mockups/huy-courtyard-v001/preview-scene.png`, với nền riêng `art/mockups/huy-courtyard-v001/courtyard-background-v001.png`. Người dùng xác nhận “kết quả ok”. Dùng làm tham chiếu độ hòa hợp nhân vật/bối cảnh và bố cục 16:9; khung thoại kem, bảng tên xanh. Thông số và phạm vi duyệt tại `art/mockups/huy-courtyard-v001/mockup.md`. Không suy ra thêm thiết lập cốt truyện hoặc quy chuẩn kỹ thuật toàn game.
 
-`art/references/characters/huy/huy-concept-v002.png` là mẫu tạo hình Huy đã được người dùng duyệt, được tạo bằng công cụ tích hợp và có thể dùng để đối chiếu cách thể hiện màu nước hiện tại; không phải bản sao chính xác của ảnh phong cách người dùng gửi. Đọc [huy.md](huy.md) để biết phạm vi duyệt.
+`art/characters/huy/concepts/huy-concept-v002.png` là mẫu tạo hình Huy đã được người dùng duyệt, được tạo bằng công cụ tích hợp và có thể dùng để đối chiếu cách thể hiện màu nước hiện tại; không phải bản sao chính xác của ảnh phong cách người dùng gửi. Đọc [huy.md](huy.md) để biết phạm vi duyệt.
 
 Ảnh phong cách gốc và ảnh chụp tham chiếu tóc chỉ có trong hội thoại, chưa có bản cục bộ. Khi cần đối chiếu trực tiếp mà chúng không còn truy cập được, xin người dùng gửi lại; không giả định có tệp chưa được lưu.
 

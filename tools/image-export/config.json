@@ -1,0 +1,12 @@
+{
+  "sourceRoot": "art",
+  "outputRoot": "game/assets/images",
+  "format": "webp",
+  "quality": 85,
+  "presets": {
+    "characters": { "width": 2048, "height": 2048 },
+    "objects": { "width": 1024, "height": 1024 },
+    "backgrounds": { "width": 1920, "height": 1080 },
+    "scenes": { "width": 1920, "height": 1080 }
+  }
+}

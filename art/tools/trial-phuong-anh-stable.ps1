@@ -44,7 +44,7 @@ public static class PhuongAnhTrial {
  }
 }
 '@
-$root = (Resolve-Path (Join-Path $PSScriptRoot '../characters/phuong-anh')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '../characters/phuong-anh/sprites')).Path
 $output = Join-Path $root 'stable-trial-v002'
 if (Test-Path -LiteralPath $output) { throw 'Output exists; keep previous trial.' }
 $neutral = Join-Path $root 'phuong-anh-sprite-neutral-v002.png'
@@ -69,6 +69,9 @@ try {
    $g.DrawString($label,[System.Drawing.SystemFonts]::DefaultFont,[System.Drawing.Brushes]::Gray,[single]($col*384+12),[single]($row*608+8))
   }
  }
- $preview.Save((Join-Path $output 'preview-light-dark.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+ $previewPath = Join-Path $root '../checks/preview-stable-trial-v002.png'
+ if (Test-Path -LiteralPath $previewPath) { throw 'Preview exists; keep previous trial.' }
+ New-Item -ItemType Directory -Path (Split-Path -Parent $previewPath) -Force | Out-Null
+ $preview.Save($previewPath,[System.Drawing.Imaging.ImageFormat]::Png)
 }finally{$g.Dispose();$preview.Dispose()}
 Get-Content (Join-Path $output 'verification.json')

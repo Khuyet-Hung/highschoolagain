@@ -5,9 +5,10 @@
 Mọi đường dẫn dưới đây tính từ gốc dự án.
 
 - Hồ sơ truyện: `story/characters/CHR-003.md`.
-- Concept nhận diện: `art/references/characters/huy/huy-concept-v002.png`.
-- Bộ chính diện, ba phần tư và nghiêng: `art/references/characters/huy/huy-face-views-v001.png`.
-- **Sprite sử dụng:** `art/characters/huy/alpha-clean-v001/`; sáu PNG RGBA 1024 × 1536 bên dưới đã làm sạch alpha từ các ảnh được duyệt.
+- Danh mục và nguồn từng phiên bản: `art/characters/huy/assets.md`.
+- Concept nhận diện: `art/characters/huy/concepts/huy-concept-v002.png`.
+- Bộ chính diện, ba phần tư và nghiêng: `art/characters/huy/references/huy-face-views-v001.png`.
+- **Sprite sử dụng:** `art/characters/huy/sprites/`; sáu PNG RGBA 1024 × 1536 bên dưới đã làm sạch alpha từ các ảnh được duyệt.
 
 | Biểu cảm | Tên tệp trong bộ sprite hiện hành |
 |---|---|
@@ -32,7 +33,7 @@ Huy hoạt bát, nói nhiều và dễ gần. Ở đầu game không tự thêm 
 
 Bản hội thoại: `art/mockups/huy-courtyard-v001/index.html`; thông số và kiểm tra ở `art/mockups/huy-courtyard-v001/mockup.md`. Cảnh sân trường, bố cục 16:9, vị trí/kích thước Huy, khung thoại kem và bảng tên xanh được duyệt làm tham chiếu; không suy ra mọi quy cách kỹ thuật toàn game hoặc tình tiết truyện.
 
-Alpha đã được làm sạch và kiểm tra; chưa tích hợp trong engine. Vân/màu áo vẫn khác nhẹ giữa các biểu cảm nguồn, có thể rung khi chuyển nhanh; chưa sửa bằng cách dùng chung thân nhân vật. Chi tiết xử lý và kết quả kiểm tra: `art/characters/huy/alpha-clean-v001/processing.md`.
+Alpha đã được làm sạch và kiểm tra; sprite cơ bản đang được import trong cảnh thử `src/dev/testScene.ts`, chưa phải cảnh truyện chính thức. Vân/màu áo vẫn khác nhẹ giữa các biểu cảm nguồn, có thể rung khi chuyển nhanh; chưa sửa bằng cách dùng chung thân nhân vật. Chi tiết xử lý và kết quả kiểm tra: `art/characters/huy/sprites/processing.md`.
 
 ## Nguồn và lịch sử duyệt
 
@@ -43,6 +44,6 @@ Alpha đã được làm sạch và kiểm tra; chưa tích hợp trong engine. 
 - Đã đồng ý xử lý alpha bằng script giữ nguyên RGB; nguồn trước hậu kỳ lưu ở `art/characters/huy/archive/sources/`.
 - Bản cười v001 bị loại lưu ở `art/characters/huy/archive/rejected/`, không dùng làm mẫu.
 - Bối cảnh/bố cục hội thoại: “kết quả ok”.
-- Prompt và lịch sử tạo: `art/characters/huy/huy-expressions-v001.md`, `huy-sprite-neutral-v001.md`, `huy-sprite-laugh-v002.md` cùng thư mục; prompt góc mặt ở tệp `.md` cạnh ảnh tham chiếu.
+- Prompt và lịch sử tạo: `art/characters/huy/sprites/huy-expressions-v001.md`, `huy-sprite-neutral-v001.md`, `huy-sprite-laugh-v002.md` cùng thư mục; prompt góc mặt ở tệp `.md` cạnh ảnh tham chiếu.
 
 Ảnh mới chỉ bổ sung thành mẫu chính thức khi được người dùng duyệt. Giữ nguồn nhận diện đã chốt, không dùng bản lỗi làm mẫu cho lần sau.

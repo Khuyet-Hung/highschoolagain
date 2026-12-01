@@ -1,6 +1,6 @@
 # Quy trình thiết kế nhân vật
 
-Quy trình bảy bước đã được người dùng thống nhất và yêu cầu lưu để thiết kế nhân vật cho highschoolagain. Đọc cùng [phong cách mỹ thuật](art-style.md) và hồ sơ của nhân vật đang làm.
+Quy trình bảy bước đã được người dùng thống nhất và yêu cầu lưu để thiết kế nhân vật cho highschoolagain. Đọc cùng [phong cách mỹ thuật](art-style.md), [quy tắc lưu và xuất ảnh](asset-storage-workflow.md) và hồ sơ của nhân vật đang làm. Sau mỗi bước tạo/chỉnh ảnh, lưu kết quả vào đúng thư mục, kể cả bản chưa duyệt; không chờ tới bước 7 mới lưu.
 
 ## Phạm vi
 
@@ -64,7 +64,7 @@ Thực hiện phần công việc người dùng yêu cầu, tiếp tục từ t
 - Làm sạch alpha, kiểm tra mép tóc, tay, viền áo và khoảng trống giữa tay/thân. Dùng công cụ phù hợp với quyền và phương thức đã được người dùng cho phép; không tự suy rộng quyền dùng script xử lý Huy sang mọi tác vụ ảnh khác.
 - Xem trên nền màu sáng và tối đơn giản để phát hiện quầng hoặc viền lỗi. Đây là kiểm tra tài nguyên nhân vật, chưa phải ghép bối cảnh game.
 - Kiểm tra chuyển biểu cảm: cùng vị trí, tỷ lệ, đường viền, trang phục và chất liệu. Cùng kích thước canvas không có nghĩa ảnh không rung hoặc nhấp nháy; còn khác biệt thì báo rõ, không tuyên bố đã ổn định hoàn toàn.
-- Lưu PNG, ảnh tham chiếu, prompt, nguồn ảnh, phiên bản được chọn và trạng thái duyệt. Với hậu kỳ kỹ thuật, ghi phương pháp và kết quả kiểm tra; giữ nguyên nguồn đã duyệt và lưu đầu ra riêng.
+- Lưu PNG và ảnh nguồn tại `art/characters/<nhan-vat>/` theo các thư mục `references/`, `concepts/`, `sprites/`; ghi prompt, nguồn ảnh, phiên bản được chọn và trạng thái duyệt trong `assets.md`. Với hậu kỳ kỹ thuật, ghi phương pháp và kết quả kiểm tra; giữ nguyên nguồn đã duyệt và lưu đầu ra riêng. Khi người dùng duyệt sprite hoặc ảnh được chọn dùng cho game, tự xuất bằng `tools/image-export/`, kiểm tra và ghi danh mục theo [quy tắc lưu và xuất ảnh](asset-storage-workflow.md), không hỏi lại quyền xuất và không sao chép ảnh gốc trực tiếp vào game.
 - Cập nhật hồ sơ mỹ thuật/tham chiếu của nhân vật để skill dùng đúng mẫu và bộ tài nguyên hiện hành. Không tự sửa hồ sơ cốt truyện.
 
 **Kết quả:** bộ tài nguyên nhân vật có nguồn nhận diện rõ, phiên bản đúng và kết quả kiểm tra minh bạch. Chỉ ghi đã hoàn thiện khi các kiểm tra liên quan đạt; nếu còn lỗi, giữ trạng thái cần xử lý và nêu cụ thể.

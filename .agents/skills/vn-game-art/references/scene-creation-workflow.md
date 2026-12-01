@@ -1,6 +1,6 @@
 # Quy trình tạo cảnh gồm nhân vật và bối cảnh
 
-Quy trình tám bước đã được người dùng thống nhất và yêu cầu lưu cho highschoolagain. Đọc cùng [phong cách mỹ thuật](art-style.md), hồ sơ cảnh và tham chiếu của các nhân vật xuất hiện.
+Quy trình tám bước đã được người dùng thống nhất và yêu cầu lưu cho highschoolagain. Đọc cùng [phong cách mỹ thuật](art-style.md), [quy tắc lưu và xuất ảnh](asset-storage-workflow.md), hồ sơ cảnh và tham chiếu của các nhân vật xuất hiện. Lưu từng đầu ra ngay khi tạo/chỉnh, không chờ hoàn tất toàn bộ cảnh.
 
 ## Phạm vi
 
@@ -75,9 +75,10 @@ Tiếp tục từ tài nguyên và xác nhận đã có. Yêu cầu sửa một 
 
 ## 8. Lưu tài nguyên và thông tin cảnh
 
-- Lưu background, sprite/biến thể hoặc CG, bản xem hoàn chỉnh, prompt, ảnh tham chiếu, phiên bản và trạng thái duyệt trong dự án theo cấu trúc hiện có.
+- Lưu background tại `art/backgrounds/<dia-diem>/`, sprite tại `art/characters/<nhan-vat>/sprites/`, vật thể tại `art/objects/<vat-the>/`, CG và bản xem ghép tại `art/scenes/<ma-canh>/`. Ghi prompt, nguồn tham chiếu, phiên bản và trạng thái duyệt trong `assets.md` tương ứng. Cảnh ghi liên kết tới các tài nguyên dùng chung, không sao chép chúng sang thư mục cảnh.
 - Với cảnh ghép lớp, ghi kích thước khung, thứ tự lớp, đường dẫn ảnh, vị trí, tỷ lệ và điểm neo đủ để tái dựng bố cục. Nếu dùng phần trăm, ghi rõ chúng tính theo khung cảnh hay kích thước ảnh.
 - Tách tài nguyên đang dùng khỏi nguồn cũ và ảnh kiểm tra lưu trữ; giữ phiên bản được chọn và cập nhật các liên kết khi di chuyển tệp.
 - Ghi thông số của cảnh như thông số cảnh; không tự biến chúng thành quy chuẩn toàn game. Duyệt hình ảnh không đồng nghĩa duyệt mọi dữ kiện truyện hoặc cho phép tích hợp vào engine.
+- Khi người dùng duyệt tài nguyên dùng cho game, tự dùng `tools/image-export/` để tối ưu và lưu vào `game/assets/images/`, rồi kiểm tra và ghi danh mục theo [quy tắc lưu và xuất ảnh](asset-storage-workflow.md), không hỏi lại quyền xuất. Bản xem ghép chỉ dùng kiểm tra tiếp tục lưu trong `art/`. Tích hợp source là bước riêng theo yêu cầu đã có.
 
 **Kết quả:** cảnh có thể tái dựng, tài nguyên truy xuất được và phạm vi duyệt rõ ràng.

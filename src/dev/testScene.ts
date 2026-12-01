@@ -1,5 +1,5 @@
 import background from '../../art/mockups/huy-courtyard-v001/courtyard-background-v001.png'
-import huy from '../../art/characters/huy/alpha-clean-v001/huy-sprite-neutral-v001.png'
+import huy from '../../art/characters/huy/sprites/huy-sprite-neutral-v001.png'
 import type { SceneDefinition } from '../scene/types'
 
 // Explicit fixture, not EVT-003 or official character dialogue.

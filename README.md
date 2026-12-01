@@ -24,6 +24,8 @@ Kiểm tra trình duyệt dùng Microsoft Edge đã cài trên Windows, chạy n
 
 ## Mã nguồn
 
+Tool thu nhỏ/nén ảnh trước khi lưu vào `game/assets/images/`: xem [hướng dẫn xuất ảnh](tools/image-export/README.md). Chạy `npm.cmd run image:export -- --help` để xem tùy chọn; cấu hình tại `tools/image-export/config.json`.
+
 - `src/scene/types.ts`: dữ liệu cảnh, lớp ảnh, nội dung thoại/nội tâm và cấu hình.
 - `src/scene/playback.ts`: logic tiến thoại thuần TypeScript, không phụ thuộc React hay đồng hồ game.
 - `src/scene/ScenePlayer.tsx`: tải ảnh, hiển thị chữ và chuyển cả không gian cảnh; giao diện thoại nằm ngoài lớp chuyển động.

@@ -1,7 +1,7 @@
 param(
     [string]$SpriteDirectory = (Join-Path $PSScriptRoot '../characters/huy/archive/sources'),
     [string]$OutputName = 'alpha-clean-v001',
-    [string]$OutputRoot = (Join-Path $PSScriptRoot '../characters/huy')
+    [string]$OutputRoot = (Join-Path $PSScriptRoot '../characters/huy/sprites')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -132,7 +132,7 @@ try {
             $graphics.DrawString($sprite.Label, $font, $textBrush, [single]($col * 256 + 12), [single]($row * 416 + 7))
         }
     }
-    $previewDirectory = Join-Path $resolvedOutputRoot 'archive/checks'
+    $previewDirectory = Join-Path $resolvedOutputRoot '../checks'
     New-Item -ItemType Directory -Path $previewDirectory -Force | Out-Null
     $previewName = if ($OutputName -eq 'alpha-clean-v001') { 'preview-light-dark.png' } else { "$OutputName-light-dark.png" }
     $previewPath = Join-Path $previewDirectory $previewName
