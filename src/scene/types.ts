@@ -17,6 +17,8 @@ export interface SceneLayer {
 
 export interface SceneDefinition {
   id: string
+  label?: string
+  completionText?: string
   initialCamera: Camera
   layers: readonly SceneLayer[]
   steps: readonly SceneStep[]

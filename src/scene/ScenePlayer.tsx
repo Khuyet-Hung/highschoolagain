@@ -7,10 +7,11 @@ interface Props {
   config: PlaybackConfig
   onComplete?: () => void
   onChoose?: (index: number) => void
+  layoutOnly?: boolean
 }
 
 // A new scene/session must be mounted with a new key. Transient UI is never saved.
-export function ScenePlayer({ scene, config, onComplete, onChoose }: Props) {
+export function ScenePlayer({ scene, config, onComplete, onChoose, layoutOnly = false }: Props) {
   const [state, dispatch] = useReducer(
     (current: ReturnType<typeof startScene>, action: Parameters<typeof reducePlayback>[2]) => reducePlayback(scene, current, action),
     scene, startScene,
@@ -19,18 +20,19 @@ export function ScenePlayer({ scene, config, onComplete, onChoose }: Props) {
   const [attempt, setAttempt] = useState(0)
   const characterMs = Math.max(1, config.characterMs)
   const cameraMs = Math.max(0, config.cameraMs)
+  const assetKey = JSON.stringify([...new Set(scene.layers.map(layer => layer.src))].sort())
 
   useEffect(() => {
     let cancelled = false
     setAssets('loading')
-    Promise.all(scene.layers.map(layer => {
+    Promise.all((JSON.parse(assetKey) as string[]).map(src => {
       const image = new Image()
-      image.src = layer.src
+      image.src = src
       return image.decode()
     })).then(() => { if (!cancelled) setAssets('ready') })
       .catch(() => { if (!cancelled) setAssets('error') })
     return () => { cancelled = true }
-  }, [scene, attempt])
+  }, [assetKey, attempt])
 
   useEffect(() => {
     if (assets !== 'ready' || state.phase !== 'typing') return
@@ -56,7 +58,7 @@ export function ScenePlayer({ scene, config, onComplete, onChoose }: Props) {
   const moving = state.phase === 'moving'
 
   return (
-    <section className="scene" aria-label="Cảnh thử hệ thống thoại" data-phase={state.phase}>
+    <section className="scene" aria-label={scene.label ?? 'Cảnh thử hệ thống thoại'} data-scene={scene.id} data-phase={state.phase}>
       <div className="world" aria-hidden="true" style={{
         transform: `translate(${state.camera.x}%, ${state.camera.y}%) scale(${state.camera.scale})`,
         transition: assets === 'ready' && moving ? `transform ${cameraMs}ms ease-in-out` : 'none',
@@ -66,10 +68,10 @@ export function ScenePlayer({ scene, config, onComplete, onChoose }: Props) {
       {assets === 'loading' && <div className="scene-message" role="status">Đang tải hình ảnh…</div>}
       {assets === 'error' && <div className="scene-message" role="alert">Không tải được hình ảnh. <button onClick={() => setAttempt(attempt + 1)}>Thử lại</button></div>}
       {assets === 'ready' && <>
-        <div className="scene-label">SYS-001 · Cảnh thử kỹ thuật</div>
-        <div className="dialogue" aria-busy={moving}>
+        <div className="scene-label">{scene.label ?? 'SYS-001 · Cảnh thử kỹ thuật'}</div>
+        {!layoutOnly && <div className="dialogue" aria-busy={moving}>
           {dialogue?.kind === 'speech' && <div className="speaker">{dialogue.speaker}</div>}
-          <p className="dialogue-text">{dialogue ? characters(dialogue.text).slice(0, state.visible).join('') : moving ? '' : choices ? 'Chọn một phương án để tiếp tục.' : 'Đã kết thúc cảnh thử.'}</p>
+          <p className="dialogue-text">{dialogue ? characters(dialogue.text).slice(0, state.visible).join('') : moving ? '' : choices ? 'Chọn một phương án để tiếp tục.' : scene.completionText ?? 'Đã kết thúc cảnh thử.'}</p>
           {choices ? <div className="choices" role="group" aria-label="Lựa chọn trong kịch bản">
             {choices.map(choice => <button key={choice.index} onClick={() => onChoose?.(choice.index)} disabled={!onChoose}>{choice.text}</button>)}
           </div> :
@@ -77,7 +79,7 @@ export function ScenePlayer({ scene, config, onComplete, onChoose }: Props) {
             {moving ? 'Đang chuyển khung nhìn…' : state.phase === 'typing' ? 'Hiện hết câu' : state.phase === 'complete' ? 'Hoàn tất' : 'Tiếp tục'} <span aria-hidden="true">→</span>
           </button>
           }
-        </div>
+        </div>}
       </>}
     </section>
   )

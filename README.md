@@ -13,6 +13,19 @@ npm.cmd run dev
 
 Mở địa chỉ Vite in ra trong terminal. Trên PowerShell dùng `npm.cmd` nếu máy chặn thực thi `npm.ps1`.
 
+## Bản thử EVT-003 — nhìn thấy Phương Anh
+
+Chọn **Thử cảnh Phương Anh**, hoặc mở `/?scene=evt003` trên địa chỉ Vite. **Chạy kịch bản EVT-003** phát nội tâm đã duyệt, dịch khung nhìn sau câu “Mà thôi đi.” rồi kết thúc ở trạng thái Hưng còn ngẩn ngơ. Bản thử chưa nối EVT-004, chưa gắn lịch sự kiện hoặc lưu tiến trình chơi.
+
+**Căn khung đầu** và **Căn khung thấy Phương Anh** cho xem hai đầu camera không có hộp thoại. Chọn Phương Anh hoặc một trong tám nhóm để chỉnh vị trí ngang, vị trí chân, chiều cao ảnh và hiện/ẩn. Ảnh giữ tỷ lệ; lớp xa được vẽ trước theo vị trí chân. Các nhóm tồn tại trong cùng một không gian và cùng chuyển theo camera.
+
+Các chỉnh sửa bố cục giữ trong màn thử khi chuyển giữa hai khung hoặc chạy lại kịch bản. Dùng **Tải bố cục JSON** để giữ thông số trước khi rời màn thử; chưa có chức năng nhập JSON hay ghi ngược vào source. Đây là tọa độ thử, chưa phải bố cục cuối được duyệt.
+
+- `src/scenes/evt-003.ink`: bản chạy của kịch bản đã duyệt trong `story/events/EVT-003.md`.
+- `src/scenes/evt003.ts`: import các WebP đã tối ưu, thông số hai camera và vị trí chín lớp nhân vật.
+- `src/dev/Evt003Preview.tsx`: màn xem/chỉnh bố cục và tải JSON.
+- `tests/evt003.spec.ts`: kiểm tra kịch bản, camera, tài nguyên, căn bố cục và chạy lại.
+
 ```powershell
 npm.cmd run build
 npm.cmd test
@@ -29,7 +42,7 @@ Tool thu nhỏ/nén ảnh trước khi lưu vào `game/assets/images/`: xem [hư
 - `src/scene/types.ts`: dữ liệu cảnh, lớp ảnh, nội dung thoại/nội tâm và cấu hình.
 - `src/scene/playback.ts`: logic tiến thoại thuần TypeScript, không phụ thuộc React hay đồng hồ game.
 - `src/scene/ScenePlayer.tsx`: tải ảnh, hiển thị chữ và chuyển cả không gian cảnh; giao diện thoại nằm ngoài lớp chuyển động.
-- `src/dev/testScene.ts`: dữ liệu thử, dùng ảnh sân trường và sprite Huy đã duyệt. Văn bản và tọa độ thử không phải kịch bản hoặc thông số chính thức của EVT-003.
+- `src/dev/testScene.ts`: dữ liệu thử, dùng nền sân trường WebP hiện có và sprite Huy đã duyệt. Đường dẫn nền mockup cũ không còn tồn tại đã được thay. Văn bản và tọa độ thử không phải kịch bản hoặc thông số chính thức của EVT-003.
 - `src/ink/InkSession.ts`: đọc nội dung Ink thành các bước hiển thị, dừng ở lựa chọn và chạy nhánh được chọn.
 - `src/ink/InkScenePlayer.tsx`: nối từng đoạn Ink với bộ hiển thị; giữ khung nhìn khi chuyển nhánh.
 - `tools/ink-plugin.ts`: biên dịch `.ink` trong Vite khi phát triển và build, không đưa compiler vào mã chạy trên trình duyệt.

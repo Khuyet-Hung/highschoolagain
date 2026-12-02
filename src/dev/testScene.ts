@@ -1,4 +1,4 @@
-import background from '../../art/mockups/huy-courtyard-v001/courtyard-background-v001.png'
+import background from '../../game/assets/images/backgrounds/san-truong/panorama.webp'
 import huy from '../../art/characters/huy/sprites/huy-sprite-neutral-v001.png'
 import type { SceneDefinition } from '../scene/types'
 

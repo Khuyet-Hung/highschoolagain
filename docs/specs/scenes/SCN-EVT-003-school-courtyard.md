@@ -1,15 +1,26 @@
 ---
 id: SCN-EVT-003
 kind: scene
-status: partial_design_confirmed
-updated: 2026-11-30
+status: prototype_implemented
+updated: 2026-12-01
 related_events: [EVT-003, EVT-004]
 depends_on: [SYS-001]
 ---
 
 # Cảnh mở đầu Hưng nhìn thấy Phương Anh ở sân trường
 
-Đặc tả cách dựng và chạy cảnh mở đầu EVT-003. Bố cục, phân lớp ảnh, trình tự chính, thao tác và kịch bản đã chốt; thông số hình ảnh và cấu hình sự kiện chưa đầy đủ. Chưa triển khai và chưa tạo tài nguyên mới theo đặc tả này.
+Đặc tả cách dựng và chạy cảnh mở đầu EVT-003. Đã có bản thử React/Ink với nền, Phương Anh và tám nhóm học sinh riêng theo yêu cầu ngày 2026-12-01. Tài nguyên đã duyệt và xuất WebP; bố cục bằng code đang căn chỉnh, cấu hình sự kiện chính thức chưa đầy đủ.
+
+## Bản thử đang triển khai
+
+- Mở `/?scene=evt003` hoặc chọn **Thử cảnh Phương Anh**; hướng dẫn tại [README](../../../README.md).
+- [Dữ liệu cảnh](../../../src/scenes/evt003.ts), [kịch bản Ink](../../../src/scenes/evt-003.ink), [màn thử/căn bố cục](../../../src/dev/Evt003Preview.tsx).
+- Nền 1920 × 768 phủ không gian rộng 140,625% khung 16:9; camera đầu x=-40,625%, camera đích x=0%, y=0, scale=1. Các phần trăm tính theo viewport. Đây là thông số thử, không quy định chuẩn toàn game.
+- Phương Anh được thu nhỏ so với ảnh preview AI theo góp ý của người dùng. Từng nhóm có x, vị trí chân, chiều cao và hiện/ẩn riêng; giữ tỷ lệ ảnh nguồn. Đổi camera áp dụng cho cả không gian, UI đứng yên.
+- Hai chế độ căn bố cục cho xem khung đầu/đích không thoại, chỉnh chín lớp nhân vật và tải JSON. Thay đổi giữ trong màn thử; chưa ghi vào file source hay bản lưu tiến trình.
+- Kết thúc chỉ hiện trạng thái hoàn tất bản thử; không chạy hoặc đánh dấu EVT-004, không thay đổi giờ/quan hệ. Chưa gắn hệ thống sự kiện hoặc lưu/tải chính thức.
+- Kiểm thử trình duyệt dành riêng tại [tests/evt003.spec.ts](../../../tests/evt003.spec.ts); kiểm tra cả kịch bản, khóa camera, vị trí cô ngoài khung đầu, tải WebP, chỉnh riêng từng lớp, reset và tỷ lệ khung hẹp.
+- Kiểm tra ngày 2026-12-01: build thành công, 135/135 kiểm thử logic đạt; sáu ca Edge của EVT-003, SYS-001 và Ink đạt. Đã xem ảnh chụp khung đầu và khung hé lộ. Chưa kiểm tra offline trọn luồng hoặc lưu/tải EVT-003 vì chưa nối tiến trình cảnh này.
 
 ## Nguồn và phạm vi
 
@@ -50,9 +61,9 @@ Không tự hard-code chuyển thẳng sang EVT-004 trong bộ hiển thị. Đ�
 
 | Lớp | Yêu cầu | Tình trạng |
 |---|---|---|
-| Sân trường | Nền không có người, đủ vùng ảnh ngoài khung nhìn đầu để dịch khung nhìn; tái sử dụng được | Cần xác nhận ảnh hiện có phù hợp hoặc tạo mới |
-| Học sinh nền | Ảnh nền trong suốt, có thể ghép nhiều nhóm vào một lớp; chỉ tách nhóm cần thay đổi độc lập | Chưa cấp đường dẫn tài nguyên |
-| Phương Anh | Ảnh nền trong suốt, đủ dáng phù hợp khoảng cách xa; phối cảnh, ánh sáng và nét vẽ khớp sân trường | Chưa có tài nguyên được xác nhận cho cảnh |
+| Sân trường | Nền không có người, đủ vùng ảnh ngoài khung nhìn đầu để dịch khung nhìn; tái sử dụng được | Đã duyệt, dùng `game/assets/images/backgrounds/san-truong/panorama.webp` |
+| Học sinh nền | Ảnh nền trong suốt, mỗi nhóm chỉnh vị trí và tỷ lệ độc lập | Đã duyệt tám nhóm, dùng `game/assets/images/characters/hoc-sinh-nen/nhom-01.webp` đến `nhom-08.webp` |
+| Phương Anh | Ảnh nền trong suốt, đủ dáng phù hợp khoảng cách xa; phối cảnh, ánh sáng và nét vẽ khớp sân trường | Đã duyệt ảnh toàn thân, dùng `game/assets/images/characters/phuong-anh/courtyard-fullbody.webp`; tỷ lệ trong cảnh đang căn |
 | Bóng Phương Anh nếu cần | Lớp bóng riêng hoặc ghép trong ảnh nhân vật có nền trong suốt | Tùy nhu cầu hòa ảnh, chưa bắt buộc |
 | Giao diện | Thoại và bảng tên tách khỏi không gian cảnh, đứng yên khi dịch khung nhìn | Tham chiếu phong cách hiện có, chưa chốt mọi thông số |
 
@@ -95,6 +106,6 @@ Lời thoại không tốn thời gian; chuyển động khung nhìn không tự
 - EVT-003 được chọn làm cảnh đầu game và ứng viên phù hợp cho demo; chưa đồng nghĩa bắt đầu làm demo hoặc đã chốt phạm vi demo.
 - `repeat: once`, `miss_policy: required` và `combination: chainable` từng được đề xuất nhưng chưa có xác nhận riêng đầy đủ; giữ là đề xuất cấu hình, không ghi thành luật đã chốt.
 - Mã địa điểm, số ưu tiên, ngày giờ khởi đầu và đường vào cảnh đầu game chưa chốt. Không dùng số 0 hoặc `null` thay cho các quyết định còn thiếu.
-- Lời thoại, nội tâm và điểm kết cảnh đã có trong EVT-003; việc chuyển sang dữ liệu chạy game chưa thực hiện. Không cần tự bổ sung lời thoại tạm cho những phần đã có kịch bản.
-- Kích thước ảnh, tọa độ các lớp, hai khung nhìn và thông số chuyển động chưa chốt.
-- Cách xử lý lỗi tải tài nguyên và giới hạn vùng bấm tiến thoại cần xác định lúc thiết kế mã nguồn.
+- Lời thoại, nội tâm và điểm kết cảnh đã có trong EVT-003 và được chuyển sang Ink cho bản thử. Chưa nối cấu hình xét sự kiện chính thức.
+- Đã có kích thước ảnh, tọa độ và hai khung nhìn thử trong `src/scenes/evt003.ts`; bố cục code và thông số chuyển động còn chờ duyệt sau khi xem bản chạy.
+- Bản thử dùng nút tiến thoại; lỗi tải có thông báo và nút thử lại theo SYS-001. Các vùng tương tác chính thức ngoài nút chưa được mở rộng.

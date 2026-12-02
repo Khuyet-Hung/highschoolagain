@@ -1,5 +1,11 @@
 # EVT-003 — bản xem bố cục
 
+## Bản thử bằng code
+
+- Ngày 2026-12-01 người dùng đồng ý dựng bản chạy bằng lớp riêng. [Dữ liệu cảnh](../../../src/scenes/evt003.ts) dùng WebP của nền, Phương Anh và cả tám nhóm đã duyệt, không dùng ảnh ghép AI làm nền.
+- [Màn thử](../../../src/dev/Evt003Preview.tsx) mở bằng `/?scene=evt003`. Có chế độ chạy Ink, căn hai khung nhìn, chỉnh x/vị trí chân/chiều cao và hiện/ẩn từng lớp, tải bố cục JSON.
+- Phương Anh được thu nhỏ trong bố cục code theo góp ý trước đó; các con số trong code là đề xuất thử, chưa phải kết quả duyệt cuối. Chưa sửa các ảnh nguồn.
+
 ## Tài nguyên nguồn đã duyệt
 
 - Nền: [panorama v001](../../backgrounds/san-truong/san-truong-panorama-v001.png); [danh mục nền](../../backgrounds/san-truong/assets.md).
