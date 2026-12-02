@@ -1,12 +1,13 @@
 # Cốt truyện — High School Again
 
-Kho đã có nền tảng [[characters/CHR-001|Hưng]], [[characters/CHR-003|Huy]], [[characters/CHR-010|Phương Anh]], [[characters/CHR-009|thầy Xuân]], [[characters/Nhân vật|danh sách 10 nhân vật]], đề cương [[events/EVT-001|cuộc gặp khai giảng]], [[events/EVT-002|lần Hưng lặng lẽ phụ Huy]], [[events/EVT-003|Hưng nhìn thấy Phương Anh từ xa ngày đầu vào trường]], [[events/EVT-004|gặp thầy Xuân, chọn đi theo hoặc ở lại]], [[events/EVT-005|khám phá khu lưu dấu, xem ảnh cũ của thầy trong nhánh ở lại]] và [[events/EVT-006|vào lớp, chọn bàn nhìn ra biển, nghe thầy giới thiệu và bàn chuyện giữ chỗ]]. Quan hệ tình cảm với Phương Anh là tùy chọn. Hoàn cảnh gia đình thầy Xuân chỉ hé lộ qua sự kiện về sau. Nội tâm Huy và quy tắc hé lộ quá khứ Hưng được lưu trong hồ sơ, chưa tiết lộ sớm cho người chơi. Chưa có ghi chú bí mật hoặc tuyến truyện riêng; những phần còn mở được đánh dấu rõ.
+Kho đã có nền tảng [[characters/CHR-001|Hưng]], [[characters/CHR-003|Huy]], [[characters/CHR-010|Phương Anh]], [[characters/CHR-009|thầy Xuân]], [[characters/Nhân vật|danh sách 10 nhân vật]], đề cương [[events/EVT-001|cuộc gặp khai giảng]], [[events/EVT-002|lần Hưng lặng lẽ phụ Huy]], [[events/EVT-003|Hưng nhìn thấy Phương Anh từ xa ngày đầu vào trường]], [[events/EVT-004|gặp thầy Xuân, chọn đi theo hoặc ở lại]], [[events/EVT-005|khám phá khu lưu dấu, xem ảnh cũ của thầy trong nhánh ở lại]] và [[events/EVT-006|vào lớp, chọn bàn nhìn ra biển, nghe thầy giới thiệu và bàn chuyện giữ chỗ]]. Quan hệ tình cảm với Phương Anh là tùy chọn. Hoàn cảnh gia đình thầy Xuân chỉ hé lộ qua sự kiện về sau. Nội tâm Huy và quy tắc hé lộ quá khứ Hưng được lưu trong hồ sơ, chưa tiết lộ sớm cho người chơi. Đã bổ sung [[characters/CHR-008|Hà]] vừa vào lớp 5, vui vẻ, thích có anh ở cạnh và [[events/EVT-007|cảnh về nhà sau buổi tập trung, trò chuyện về năm học mới]]. Gia đình ở một huyện nhỏ gần biển thuộc Đông Nam Bộ; ba mẹ là ngư dân xa bờ, thường đi vài ngày đến cả tuần, hai anh em chăm sóc lẫn nhau. Chưa có ghi chú bí mật hoặc tuyến truyện riêng; những phần còn mở được đánh dấu rõ.
 
 ## Mở từ đây
 
 - [[views/Tổng quan.canvas|Sơ đồ tổng quan]] — bấm vào từng thẻ để mở ghi chú.
 - [[characters/Nhân vật|Nhân vật]]
 - [[events/Sự kiện|Sự kiện]]
+- [[Địa điểm|Bản đồ và địa điểm]] — năm địa điểm, vị trí tương đối và các trục đường nối đã chốt.
 - [[facts/Sự thật và bí mật|Sự thật và bí mật]]
 - [[arcs/Tuyến truyện|Tuyến truyện]]
 
@@ -25,7 +26,7 @@ Nội dung chi tiết nằm trong ghi chú. Sơ đồ chỉ thể hiện các m�
 | Sự thật/bí mật | `FACT-001`, `facts/FACT-001.md` |
 | Tuyến truyện | `ARC-001`, `arcs/ARC-001.md` |
 
-Mã giữ nguyên khi đổi tên hoặc thứ tự truyện. Đã cấp mã nhân vật `CHR-001` đến `CHR-010` và sự kiện `EVT-001` đến `EVT-006`; mã các loại khác trong bảng chỉ minh họa, chưa có thực thể tương ứng.
+Mã giữ nguyên khi đổi tên hoặc thứ tự truyện. Đã cấp mã nhân vật `CHR-001` đến `CHR-010` và sự kiện `EVT-001` đến `EVT-007`; mã các loại khác trong bảng chỉ minh họa, chưa có thực thể tương ứng.
 
 Trạng thái biên tập: `idea` (ý tưởng), `draft` (bản nháp), `approved` (đã duyệt), `archived` (ngừng dùng). Trạng thái này khác với việc sự kiện đã xảy ra trong một lượt chơi.
 
@@ -33,7 +34,7 @@ Khi thêm ghi chú, dùng [[templates/Mẫu sự kiện|mẫu sự kiện]], [[t
 
 ## Cách đọc sơ đồ
 
-Sơ đồ tổng quan gồm bản đồ điều hướng, quan hệ nhân vật với Hưng và sáu sự kiện đã lưu. EVT-006 chi tiết hóa đoạn hội tụ/giới thiệu của EVT-004; hai ngày sau là EVT-001 tại lễ khai giảng, học sinh được dặn có mặt 7 giờ 30 sáng. EVT-005 chỉ diễn ra trong nhánh ở lại của EVT-004, trước đoạn giới thiệu chủ nhiệm; ảnh chưa tiết lộ chuyện gia đình thầy. Quan hệ Hưng–Phương Anh biểu thị rung động ban đầu của Hưng, không mặc định tình cảm hai chiều hoặc kết đôi. Các cạnh nhân vật chỉ mô tả vai trò, không biểu diễn nhân quả hoặc quan hệ đã có ở đầu game. Cạnh sự kiện tới Hưng và Huy chỉ biểu thị người tham gia. Cạnh “Cần trước: đã quen nhau” từ EVT-001 tới EVT-002 thể hiện tiền đề quen biết; không có nghĩa cuộc gặp khai giảng trực tiếp gây ra phần việc còn nhiều của Huy. Cạnh EVT-003 → EVT-004 ghi tiền đề Hưng vừa nhìn thấy Phương Anh và còn ngẩn ngơ khi thầy đến hỏi. Chỉ ở đoạn thầy trở lại giới thiệu trước lớp, Hưng mới biết vai trò chủ nhiệm.
+Sơ đồ tổng quan gồm bản đồ điều hướng, quan hệ nhân vật với Hưng và bảy sự kiện đã lưu. Sau EVT-006 là EVT-007: ra về lúc 11 giờ 30, chọn địa điểm rồi về nhà gặp Hà; mốc này không phải giờ đến nhà. EVT-006 chi tiết hóa đoạn hội tụ/giới thiệu của EVT-004; hai ngày sau là EVT-001 tại lễ khai giảng, học sinh được dặn có mặt 7 giờ 30 sáng. EVT-005 chỉ diễn ra trong nhánh ở lại của EVT-004, trước đoạn giới thiệu chủ nhiệm; ảnh chưa tiết lộ chuyện gia đình thầy. Quan hệ Hưng–Phương Anh biểu thị rung động ban đầu của Hưng, không mặc định tình cảm hai chiều hoặc kết đôi. Các cạnh nhân vật chỉ mô tả vai trò, không biểu diễn nhân quả hoặc quan hệ đã có ở đầu game. Cạnh sự kiện tới Hưng và Huy chỉ biểu thị người tham gia. Cạnh “Cần trước: đã quen nhau” từ EVT-001 tới EVT-002 thể hiện tiền đề quen biết; không có nghĩa cuộc gặp khai giảng trực tiếp gây ra phần việc còn nhiều của Huy. Cạnh EVT-003 → EVT-004 ghi tiền đề Hưng vừa nhìn thấy Phương Anh và còn ngẩn ngơ khi thầy đến hỏi. Chỉ ở đoạn thầy trở lại giới thiệu trước lớp, Hưng mới biết vai trò chủ nhiệm.
 
 - **Cần trước:** điều kiện tiên quyết; ghi rõ cần tất cả hay một trong các điều kiện.
 - **Gây ra / Ngăn chặn:** hậu quả hoặc ngăn một diễn biến, kèm điều kiện nhánh nếu có.

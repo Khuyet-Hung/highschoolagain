@@ -1,6 +1,6 @@
 {
   "sourceRoot": "art",
-  "outputRoot": "game/assets/images",
+  "outputRoot": "src/assets/images",
   "format": "webp",
   "quality": 85,
   "presets": {

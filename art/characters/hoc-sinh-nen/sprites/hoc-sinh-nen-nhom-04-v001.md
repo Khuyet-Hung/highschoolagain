@@ -10,7 +10,7 @@
 
 ## Bản xuất cho game
 
-- Tệp: [nhom-04.webp](../../../../game/assets/images/characters/hoc-sinh-nen/nhom-04.webp).
+- Tệp: [nhom-04.webp](../../../../src/assets/images/characters/hoc-sinh-nen/nhom-04.webp).
 - Đã chạy nén thử rồi xuất bằng `tools/image-export/`, WebP chất lượng 85, giới hạn nhân vật 2048 × 2048; giữ kích thước nguồn và alpha.
 - Lệnh: `npm.cmd run image:export -- --input art/characters/hoc-sinh-nen/sprites/hoc-sinh-nen-nhom-04-v001.png --output characters/hoc-sinh-nen/nhom-04`.
 - Dung lượng: 1229925 → 186480 byte, giảm 84,8%. Giữ nguyên PNG nguồn.

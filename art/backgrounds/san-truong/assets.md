@@ -16,7 +16,7 @@
 
 ## Bản xuất cho game
 
-- Tệp: [panorama.webp](../../../game/assets/images/backgrounds/san-truong/panorama.webp).
+- Tệp: [panorama.webp](../../../src/assets/images/backgrounds/san-truong/panorama.webp).
 - Nguồn: `san-truong-panorama-v001.png`, phiên bản đã duyệt.
 - Tool: `tools/image-export/`, xuất WebP chất lượng 85 theo cấu hình mặc định; giới hạn 1920 × 1080, giữ tỷ lệ, không cắt.
 - Lệnh: `npm.cmd run image:export -- --input art/backgrounds/san-truong/san-truong-panorama-v001.png --output backgrounds/san-truong/panorama`.

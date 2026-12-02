@@ -4,7 +4,7 @@
 - Ngày tạo: 2026-12-01. Người dùng chọn lại [menu concept v001](../../scenes/main-menu/main-menu-concept-v001.png) và yêu cầu làm menu game trước. Nền này là biến thể kỹ thuật bỏ chữ/nút để triển khai mẫu đã chọn; chưa có lượt duyệt hình riêng cho nền sạch.
 - Công cụ: `image_gen.imagegen`; tham chiếu thực là concept v001. Giữ nền sân trường và lớp giấy kem trái, bỏ toàn bộ UI trong ảnh.
 - Đã xem đầu ra nguồn và WebP: không còn chữ/nút/icon; kiến trúc và lớp màu nước phù hợp mẫu. AI có thể vẽ lại tiểu tiết, không khẳng định pixel nền trùng với concept.
-- Bản dùng trong game: [background.webp](../../../game/assets/images/backgrounds/menu-chinh/background.webp), 1672 × 941, WebP chất lượng 85, không alpha.
+- Bản dùng trong game: [background.webp](../../../src/assets/images/backgrounds/menu-chinh/background.webp), 1672 × 941, WebP chất lượng 85, không alpha.
 - Tool xuất: `tools/image-export/`, đã chạy dry-run rồi xuất; 2.781.888 → 292.604 byte, giảm 89,5%.
 - Lệnh: `npm.cmd run image:export -- --input art/backgrounds/menu-chinh/menu-chinh-background-v001.png --output backgrounds/menu-chinh/background`.
 - Đã mở kiểm tra bản xuất và xem trong màn menu chạy trên Edge; giữ ảnh gốc.

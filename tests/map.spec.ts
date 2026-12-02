@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test'
+
+test('map preview shows costs without moving, confirms travel and retains the current location marker', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Thử bản đồ', exact: true }).click()
+  const destinations = page.getByRole('navigation', { name: 'Chọn địa điểm' })
+  await expect(destinations.getByRole('button')).toHaveCount(5)
+  await expect(destinations.getByRole('button', { name: 'Nhà Hưng', exact: true })).toHaveAttribute('aria-current', 'location')
+  await destinations.getByRole('button', { name: 'Trường', exact: true }).click()
+  await expect(page.locator('.map-travel-panel')).toContainText('15 phút')
+  await expect(page.locator('.map-travel-panel')).toContainText('13:15')
+  await expect(page.getByLabel('Giờ trong game')).toHaveText('13:00')
+  await page.screenshot({ path: 'test-results/map-desktop.png' })
+  await page.getByRole('button', { name: 'Đi đến', exact: true }).dblclick()
+  await expect(page.getByLabel('Giờ trong game')).toHaveText('13:15')
+  await expect(destinations.getByRole('button', { name: 'Trường', exact: true })).toHaveAttribute('aria-current', 'location')
+  await expect(page.getByRole('button', { name: 'Đi đến', exact: true })).toBeDisabled()
+  await destinations.getByRole('button', { name: 'Trường', exact: true }).click()
+  await expect(page.locator('.map-travel-panel')).toContainText('Bạn đang ở địa điểm này.')
+  await expect(page.getByRole('button', { name: 'Đi đến', exact: true })).toBeDisabled()
+  await destinations.getByRole('button', { name: 'Bãi biển', exact: true }).click()
+  await expect(page.locator('.map-travel-panel')).toContainText('5 phút')
+  await page.getByRole('button', { name: 'Đi đến', exact: true }).click()
+  await expect(page.getByLabel('Giờ trong game')).toHaveText('13:20')
+  await page.getByRole('button', { name: 'Đóng bản đồ' }).click()
+  await expect(page.getByRole('navigation', { name: 'Menu game' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('map fits phone portrait and landscape with touch targets and keyboard selection', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?map=1')
+  const pins = page.getByRole('navigation', { name: 'Chọn địa điểm' }).getByRole('button')
+  await expect(pins.first()).toBeEnabled()
+  for (const pin of await pins.all()) {
+    const box = (await pin.boundingBox())!
+    expect(box.height).toBeGreaterThanOrEqual(44)
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(390)
+  }
+  await pins.nth(2).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.map-travel-panel')).toContainText('5 phút')
+  await page.getByRole('button', { name: 'Đi đến', exact: true }).click()
+  await expect(page.getByLabel('Giờ trong game')).toHaveText('13:05')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: 'test-results/map-phone.png', fullPage: true })
+  await page.setViewportSize({ width: 844, height: 390 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: 'test-results/map-landscape.png', fullPage: true })
+})

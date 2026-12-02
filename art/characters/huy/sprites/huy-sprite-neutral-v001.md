@@ -4,7 +4,7 @@
 - Nguồn đã duyệt: [huy-sprite-neutral-v001.png](../archive/sources/huy-sprite-neutral-v001.png); giữ nguyên để tái tạo hậu kỳ.
 - PNG 1024 × 1536; tư thế đứng tự nhiên, cười nhẹ, hai tay thả xuống. Người dùng duyệt “ok” khi được hỏi về tư thế và tạo hình.
 - Công cụ: image_gen tích hợp, tham chiếu [concept tóc ngắn](../concepts/huy-concept-v002.png) và [bộ ba góc mặt](../references/huy-face-views-v001.png) của Huy.
-- Alpha đã xử lý bằng script; [phương pháp và kiểm tra](processing.md). Bản này đang được import trong cảnh thử `src/dev/testScene.ts`; chưa phải tích hợp vào cảnh truyện chính thức.
+- Alpha đã xử lý bằng script; [phương pháp và kiểm tra](processing.md). Bản này đang được import trong cảnh thử `src/dev/fixtures/sceneFixture.ts`; chưa phải tích hợp vào cảnh truyện chính thức.
 
 ## Prompt
 

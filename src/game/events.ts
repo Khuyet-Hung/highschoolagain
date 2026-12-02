@@ -1,6 +1,6 @@
-import { calendarDate } from './time'
-import type { GameTime } from './time'
-import type { WorldState } from './store'
+import { calendarDate } from './gameTime'
+import type { GameTime } from './gameTime'
+import type { WorldState } from './gameStore'
 
 export interface EventDefinition {
   readonly id: string

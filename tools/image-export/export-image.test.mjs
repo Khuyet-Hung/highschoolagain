@@ -19,7 +19,7 @@ async function fixture(t) {
   await mkdir(path.join(root, 'art'))
   await mkdir(path.join(root, 'tools/image-export'), { recursive: true })
   await writeFile(path.join(root, 'tools/image-export/config.json'), JSON.stringify({
-    sourceRoot: 'art', outputRoot: 'game/assets/images', format: 'webp', quality: 85,
+    sourceRoot: 'art', outputRoot: 'src/assets/images', format: 'webp', quality: 85,
     presets: { characters: { width: 32, height: 32 } },
   }))
   const source = await sharp({ create: { width: 80, height: 40, channels: 4,

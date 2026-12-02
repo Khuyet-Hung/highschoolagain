@@ -21,11 +21,11 @@ Người dùng yêu cầu tạo ít nhất năm nhóm nữa trước khi cắt t
 
 | Nhóm | Bản game | Nguồn → xuất (byte) | Giảm |
 |---|---|---|---|
-| 04 | [nhom-04.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-04.webp) | 1229925 → 186480 | 84,8% |
-| 05 | [nhom-05.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-05.webp) | 1661072 → 261964 | 84,2% |
-| 06 | [nhom-06.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-06.webp) | 1420113 → 83778 | 94,1% |
-| 07 | [nhom-07.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-07.webp) | 1290157 → 178572 | 86,2% |
-| 08 | [nhom-08.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-08.webp) | 1512702 → 215446 | 85,8% |
+| 04 | [nhom-04.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-04.webp) | 1229925 → 186480 | 84,8% |
+| 05 | [nhom-05.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-05.webp) | 1661072 → 261964 | 84,2% |
+| 06 | [nhom-06.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-06.webp) | 1420113 → 83778 | 94,1% |
+| 07 | [nhom-07.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-07.webp) | 1290157 → 178572 | 86,2% |
+| 08 | [nhom-08.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-08.webp) | 1512702 → 215446 | 85,8% |
 
 - Tổng: 7.113.969 → 926.240 byte, giảm khoảng 87%. Giữ nguyên năm PNG nguồn trong `art/`.
 - Đã so sánh alpha từng pixel của cả năm bản xuất: không có pixel alpha thay đổi. Đã mở từng bản kiểm tra WebP trên nền kem; không thấy lỗi nén hoặc viền rõ ở mức xem toàn ảnh. Ghi chú từng nhóm lưu lệnh và liên kết ảnh kiểm tra.
@@ -49,9 +49,9 @@ Người dùng yêu cầu tạo ít nhất năm nhóm nữa trước khi cắt t
 
 | Nhóm | Nguồn đã cắt | Bản game | Kích thước | PNG → WebP (byte) |
 |---|---|---|---|---|
-| 01: hai nam, một nữ | [PNG](sprites/hoc-sinh-nen-nhom-01-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-01-v001.md) | [nhom-01.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-01.webp) | 750 × 793 | 639591 → 108826 |
-| 02: hai nữ | [PNG](sprites/hoc-sinh-nen-nhom-02-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-02-v001.md) | [nhom-02.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-02.webp) | 600 × 793 | 420356 → 66248 |
-| 03: hai nam | [PNG](sprites/hoc-sinh-nen-nhom-03-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-03-v001.md) | [nhom-03.webp](../../../game/assets/images/characters/hoc-sinh-nen/nhom-03.webp) | 633 × 793 | 471868 → 77348 |
+| 01: hai nam, một nữ | [PNG](sprites/hoc-sinh-nen-nhom-01-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-01-v001.md) | [nhom-01.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-01.webp) | 750 × 793 | 639591 → 108826 |
+| 02: hai nữ | [PNG](sprites/hoc-sinh-nen-nhom-02-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-02-v001.md) | [nhom-02.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-02.webp) | 600 × 793 | 420356 → 66248 |
+| 03: hai nam | [PNG](sprites/hoc-sinh-nen-nhom-03-v001.png), [vùng cắt](sprites/hoc-sinh-nen-nhom-03-v001.md) | [nhom-03.webp](../../../src/assets/images/characters/hoc-sinh-nen/nhom-03.webp) | 633 × 793 | 471868 → 77348 |
 
 - Cắt bằng `sharp.extract`, giữ đầy đủ pixel RGBA của từng vùng nguồn; không vẽ lại. Ba nhóm kế thừa duyệt hình ảnh của bộ gốc.
 - Tool xuất: WebP chất lượng 85, giới hạn nhân vật 2048 × 2048; giữ kích thước và alpha. Đã nén thử rồi xuất thành công cho từng nhóm.

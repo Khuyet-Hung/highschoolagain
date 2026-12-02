@@ -11,14 +11,17 @@
             "id": "faa70e12fa40cc9b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Bắt đầu.md",
-                "mode": "source",
-                "source": false
+                "file": "views/Bản đồ địa điểm.canvas",
+                "viewState": {
+                  "x": 590,
+                  "y": 387.23311020165704,
+                  "zoom": -0.5153081168298036
+                }
               },
-              "icon": "lucide-file",
-              "title": "Bắt đầu"
+              "icon": "lucide-layout-dashboard",
+              "title": "Bản đồ địa điểm"
             }
           }
         ],
@@ -191,6 +194,7 @@
   },
   "active": "faa70e12fa40cc9b",
   "lastOpenFiles": [
+    "Bắt đầu.md",
     "templates/Mẫu sự kiện.md",
     "characters/CHR-001.md",
     "views/Tổng quan.canvas",
@@ -205,7 +209,6 @@
     "characters/CHR-005.md",
     "characters/CHR-004.md",
     "characters/CHR-002.md",
-    "Bắt đầu.md",
     "Chưa đặt tên.base",
     "Chưa đặt tên.canvas",
     "arcs/Tuyến truyện.md",

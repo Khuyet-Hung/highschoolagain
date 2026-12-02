@@ -29,7 +29,7 @@ Giữ nguyên RGB của mọi pixel và alpha của vùng có alpha từ 240 tr�
 - Đối chiếu SHA256 xác nhận không thay đổi ảnh nguồn; số pixel được làm sạch và hash đầu ra trong [verification.json](verification.json).
 - Đã xem [ảnh kiểm tra nền sáng/tối](../checks/preview-light-dark.png): sáu ảnh trên nền kem sáng và xanh xám tối, không còn quầng rộng thấy được. Preview được lưu trữ riêng, không phải sprite để tích hợp.
 
-Sau khi sắp xếp thư mục, bộ hiện hành nằm trực tiếp trong `art/characters/huy/sprites/`; ảnh và hash kiểm tra không thay đổi. Sprite cơ bản đang dùng trong cảnh thử `src/dev/testScene.ts`; các kết quả kiểm tra alpha ở trên là kết quả đã lưu trước khi sắp xếp.
+Sau khi sắp xếp thư mục, bộ hiện hành nằm trực tiếp trong `art/characters/huy/sprites/`; ảnh và hash kiểm tra không thay đổi. Sprite cơ bản đang dùng trong cảnh thử `src/dev/fixtures/sceneFixture.ts`; các kết quả kiểm tra alpha ở trên là kết quả đã lưu trước khi sắp xếp.
 
 Script mặc định đọc ảnh từ `art/characters/huy/archive/sources/`, ghi bộ tái tạo vào `art/characters/huy/sprites/<OutputName>/` và ảnh kiểm tra vào `art/characters/huy/checks/`. Lệnh tái tạo từ gốc dự án (dùng tên thư mục đầu ra mới để tránh ghi đè):
 

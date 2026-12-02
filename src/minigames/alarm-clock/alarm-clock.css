@@ -1,0 +1,19 @@
+.wake-game { background: #141d1a; color: #f7f3e8; padding: clamp(20px, 4vw, 40px); border-radius: 14px; margin: 20px 0; }
+.wake-game h3 { margin: 8px 0 16px; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
+.wake-game .wake-eyebrow { font-size: 11px; letter-spacing: .16em; color: #b7c5b5; }
+.wake-track { position: relative; height: 64px; margin: 38px 7px 30px; border-radius: 12px; background: #343d36; }
+.wake-band { position: absolute; height: 100%; display: grid; place-items: center; color: #102619; font-weight: 700; }
+.wake-band:first-child { border-radius: 12px 0 0 12px; }
+.wake-band:nth-last-child(2) { border-radius: 0 12px 12px 0; }
+.wake-green { background: #21c468; }
+.wake-yellow { background: #e5cd55; }
+.wake-orange { background: #df8c42; }
+.wake-red { background: #bd5651; }
+.wake-marker { position: absolute; top: -12px; bottom: -12px; width: 8px; transform: translateX(-50%); border-radius: 5px; background: #fff; box-shadow: 0 0 0 2px #16251b; }
+.wake-legend { display: flex; gap: 12px 24px; flex-wrap: wrap; padding: 0; list-style: none; font-size: 13px; }
+.wake-legend li { display: flex; align-items: center; gap: 8px; }
+.wake-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.wake-game button { margin: 12px 12px 0 0; }
+.wake-game .wake-stop { background: #dcead8; font-weight: 600; min-width: 160px; }
+.wake-game .wake-abort { background: transparent; color: #e6e4d8; }
+.wake-game .wake-result { font-weight: 600; }

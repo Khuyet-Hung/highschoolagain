@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import { ScenePlayer } from '../scene/ScenePlayer'
-import { testScene } from '../dev/testScene'
-import inkStory from '../dev/ink-test.ink'
-import { InkScenePlayer } from '../ink/InkScenePlayer'
-import { createGameStore } from '../game/store'
-import { testWorld } from '../dev/testWorld'
-import { WorldTestPanel } from '../dev/WorldTestPanel'
-import { EventTestPanel } from '../dev/EventTestPanel'
-import { eventTestWorld } from '../dev/testEvents'
-import { SaveTestPanel } from '../dev/SaveTestPanel'
-import { SaveSession } from '../saves/session'
-import { SaveRepository } from '../saves/repository'
-import { OfflineStatus } from '../offline/OfflineStatus'
-import { Evt003Preview } from '../dev/Evt003Preview'
+import { ScenePlayer } from '../runtime/scene/ScenePlayer'
+import { testScene } from './fixtures/sceneFixture'
+import inkStory from './fixtures/ink-test.ink'
+import { InkScenePlayer } from '../runtime/ink/InkScenePlayer'
+import { createGameStore } from '../game/gameStore'
+import { testWorld } from './fixtures/worldFixture'
+import { WorldTestPanel } from './panels/WorldTestPanel'
+import { EventTestPanel } from './panels/EventTestPanel'
+import { eventTestWorld } from './fixtures/eventsFixture'
+import { SaveTestPanel } from './panels/SaveTestPanel'
+import { SaveSession } from '../features/saves/SaveSession'
+import { SaveRepository } from '../features/saves/SaveRepository'
+import { OfflineStatus } from '../features/offline/OfflineStatus'
+import { Evt003Preview } from './previews/Evt003Preview'
+import { WorldActions } from '../game/worldActions'
+import { testTravel } from './fixtures/travelFixture'
 
 const inkCameras = { closer: { x: -3, y: 0, scale: 1.08 } }
 
@@ -21,6 +23,7 @@ export default function DevApp() {
   const [worldStore] = useState(() => createGameStore(testWorld))
   const [eventStore] = useState(() => createGameStore(eventTestWorld))
   const [saveSession] = useState(() => new SaveSession(createGameStore(eventTestWorld), new SaveRepository('dev-events-v1')))
+  const [saveActions] = useState(() => new WorldActions(saveSession, testTravel, ['DEV-LOC-A']))
   const [mode, setMode] = useState<'sys' | 'ink' | 'world' | 'events' | 'saves' | 'evt003'>(() => new URLSearchParams(window.location.search).get('scene') === 'evt003' ? 'evt003' : 'sys')
   const [characterMs, setCharacterMs] = useState(35)
   const [cameraMs, setCameraMs] = useState(1200)
@@ -38,7 +41,7 @@ export default function DevApp() {
         <button aria-pressed={mode === 'events'} onClick={() => setMode('events')}>Thử hệ thống sự kiện</button>
         <button aria-pressed={mode === 'saves'} onClick={() => setMode('saves')}>Thử lưu và tải</button>
       </nav>
-      {mode === 'evt003' ? <Evt003Preview config={{ characterMs, cameraMs }} /> : mode === 'saves' ? <SaveTestPanel session={saveSession} /> : mode === 'events' ? <EventTestPanel store={eventStore} /> : mode === 'world' ? <WorldTestPanel store={worldStore} /> : mode === 'sys'
+      {mode === 'evt003' ? <Evt003Preview config={{ characterMs, cameraMs }} /> : mode === 'saves' ? <SaveTestPanel session={saveSession} actions={saveActions} /> : mode === 'events' ? <EventTestPanel store={eventStore} /> : mode === 'world' ? <WorldTestPanel store={worldStore} /> : mode === 'sys'
         ? <ScenePlayer key={session} scene={testScene} config={{ characterMs, cameraMs }} />
         : <InkScenePlayer key={session} json={inkStory} scene={testScene} cameras={inkCameras} config={{ characterMs, cameraMs }} />}
       {(mode === 'sys' || mode === 'ink' || mode === 'evt003') && <aside className="controls" aria-label="Cấu hình thử nghiệm">

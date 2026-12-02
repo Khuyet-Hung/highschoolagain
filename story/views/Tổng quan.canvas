@@ -3,7 +3,7 @@
 		{
 			"id": "overview-guide",
 			"type": "text",
-			"text": "# Tổng quan cốt truyện\n10 nhân vật, 6 đề cương. Ngày tập trung: EVT-003 → EVT-004; chỉ nhánh ở lại qua EVT-005, rồi hội tụ ở EVT-006.\nEVT-006: thầy giới thiệu, hỏi giữ chỗ; Huy hưởng ứng, lớp náo nhiệt. Dặn lịch khai giảng cuối buổi rồi ra về. Huy chưa trực tiếp làm quen Hưng. Hai ngày sau: EVT-001 (dặn có mặt 7:30), rồi EVT-002 khi đã quen Huy.\nKý ức xem ảnh chỉ thuộc nhánh ở lại. Chưa tiết lộ chuyện gia đình thầy; tình cảm Phương Anh tùy chọn.",
+			"text": "# Tổng quan cốt truyện\n10 nhân vật, 7 đề cương. Ngày tập trung: EVT-003 → EVT-004; chỉ nhánh ở lại qua EVT-005, rồi hội tụ ở EVT-006.\nEVT-006: thầy giới thiệu, hỏi giữ chỗ; Huy hưởng ứng, lớp náo nhiệt. Dặn lịch khai giảng cuối buổi rồi ra về lúc 11:30. EVT-007: chọn địa điểm, về nhà gặp Hà lớp 5, trò chuyện về năm học mới. Huy chưa trực tiếp làm quen Hưng. Hai ngày sau: EVT-001 (dặn có mặt 7:30), rồi EVT-002 khi đã quen Huy.\nKý ức xem ảnh chỉ thuộc nhánh ở lại. Chưa tiết lộ chuyện gia đình thầy; tình cảm Phương Anh tùy chọn.",
 			"x": 0,
 			"y": -260,
 			"width": 940,
@@ -203,6 +203,16 @@
 			"type": "file",
 			"file": "events/EVT-006.md",
 			"x": 5500,
+			"y": -500,
+			"width": 660,
+			"height": 300,
+			"color": "2"
+		},
+		{
+			"id": "evt-007",
+			"type": "file",
+			"file": "events/EVT-007.md",
+			"x": 6300,
 			"y": -500,
 			"width": 660,
 			"height": 300,
@@ -454,6 +464,32 @@
 			"toSide": "right",
 			"toEnd": "none",
 			"label": "Dõng dạc đồng ý giữ chỗ, lớp cười và góp ý"
+		},
+		{
+			"id": "requires-evt006-evt007",
+			"fromNode": "evt-006",
+			"fromSide": "right",
+			"toNode": "evt-007",
+			"toSide": "left",
+			"label": "Cần trước: thầy cho lớp về; 11:30 chọn địa điểm, về nhà"
+		},
+		{
+			"id": "rel-evt007-hung",
+			"fromNode": "evt-007",
+			"fromSide": "bottom",
+			"toNode": "chr-001",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Tham gia: Hưng về nhà"
+		},
+		{
+			"id": "rel-evt007-ha",
+			"fromNode": "evt-007",
+			"fromSide": "bottom",
+			"toNode": "chr-008",
+			"toSide": "right",
+			"toEnd": "none",
+			"label": "Tham gia: Hà trò chuyện với anh"
 		}
 	]
 }

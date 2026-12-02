@@ -48,6 +48,6 @@ Các ảnh trong `archive/sources/` là bản đã duyệt trước hậu kỳ, 
 
 ## Sử dụng trong game
 
-Sprite cơ bản hiện được import trong [cảnh thử](../../../src/dev/testScene.ts). Lần sắp xếp này chỉ đổi đường dẫn tham chiếu, không nén hoặc sửa pixel ảnh, không xuất bản mới vào `game/assets/images/`.
+Sprite cơ bản hiện được import trong [cảnh thử](../../../src/dev/fixtures/sceneFixture.ts). Lần sắp xếp này chỉ đổi đường dẫn tham chiếu, không nén hoặc sửa pixel ảnh, không xuất bản mới vào `src/assets/images/`.
 
 Khi có yêu cầu xuất cho game, lấy nguồn trong `sprites/` và chạy [tool xuất ảnh](../../../tools/image-export/README.md). Ghi thêm nguồn, đường dẫn bản xuất, thông số và kết quả kiểm tra tại đây. Giữ tên ổn định cho bản game; lịch sử phiên bản tiếp tục nằm trong kho này.

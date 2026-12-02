@@ -33,7 +33,7 @@ Huy hoạt bát, nói nhiều và dễ gần. Ở đầu game không tự thêm 
 
 Bản hội thoại: `art/mockups/huy-courtyard-v001/index.html`; thông số và kiểm tra ở `art/mockups/huy-courtyard-v001/mockup.md`. Cảnh sân trường, bố cục 16:9, vị trí/kích thước Huy, khung thoại kem và bảng tên xanh được duyệt làm tham chiếu; không suy ra mọi quy cách kỹ thuật toàn game hoặc tình tiết truyện.
 
-Alpha đã được làm sạch và kiểm tra; sprite cơ bản đang được import trong cảnh thử `src/dev/testScene.ts`, chưa phải cảnh truyện chính thức. Vân/màu áo vẫn khác nhẹ giữa các biểu cảm nguồn, có thể rung khi chuyển nhanh; chưa sửa bằng cách dùng chung thân nhân vật. Chi tiết xử lý và kết quả kiểm tra: `art/characters/huy/sprites/processing.md`.
+Alpha đã được làm sạch và kiểm tra; sprite cơ bản đang được import trong cảnh thử `src/dev/fixtures/sceneFixture.ts`, chưa phải cảnh truyện chính thức. Vân/màu áo vẫn khác nhẹ giữa các biểu cảm nguồn, có thể rung khi chuyển nhanh; chưa sửa bằng cách dùng chung thân nhân vật. Chi tiết xử lý và kết quả kiểm tra: `art/characters/huy/sprites/processing.md`.
 
 ## Nguồn và lịch sử duyệt
 

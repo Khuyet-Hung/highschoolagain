@@ -15,6 +15,7 @@
 | Mã | Tệp | Phạm vi | Trạng thái |
 |---|---|---|---|
 | SYS-001 | [Thoại và chuyển khung nhìn](specs/systems/SYS-001-dialogue-and-camera.md) | Quy tắc hiển thị và xử lý thao tác dùng chung | Đã triển khai, kiểm thử và được người dùng duyệt; đã nối Ink, sự kiện và kiểm tra chạy lại từ bản lưu IndexedDB trong màn thử |
+| SYS-002 | [Ngủ và thức dậy](specs/systems/SYS-002-sleep-and-wake.md) | Đặt báo thức, thanh màu, độ khó theo thời lượng ngủ và giờ thức trễ | Đã có mã trong màn thử lưu/tải; chưa nối phòng trong tuyến truyện; thông số cân bằng đang thử |
 | SCN-EVT-003 | [Cảnh mở đầu nhìn thấy Phương Anh](specs/scenes/SCN-EVT-003-school-courtyard.md) | Các lớp ảnh và trình tự chạy EVT-003 | Đã có bản thử React/Ink, tám nhóm học sinh và màn căn bố cục; tọa độ đang thử, chưa nối lịch sự kiện/EVT-004/lưu tiến trình |
 
 Chỉ cập nhật trạng thái thành đã triển khai hoặc đã kiểm chứng khi có mã và kết quả kiểm tra tương ứng. Đã đồng ý thiết kế không có nghĩa đã có tính năng chạy được.

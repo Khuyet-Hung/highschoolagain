@@ -1,6 +1,6 @@
 # Sự kiện
 
-Đã có sáu đề cương sự kiện được duyệt; EVT-003 đã có kịch bản hoàn chỉnh được chốt, chưa triển khai vào game. Các sự kiện còn lại chưa có kịch bản hoàn chỉnh. [[templates/Mẫu sự kiện|Mẫu sự kiện]] dùng khi bổ sung.
+Đã có bảy đề cương sự kiện được duyệt; EVT-003 đã có kịch bản hoàn chỉnh được chốt, chưa triển khai vào game. Các sự kiện còn lại chưa có kịch bản hoàn chỉnh. [[templates/Mẫu sự kiện|Mẫu sự kiện]] dùng khi bổ sung.
 
 ## Danh sách
 
@@ -12,6 +12,8 @@
 | [[events/EVT-004\|Gặp thầy Xuân — đi theo thầy hoặc ở lại]] | EVT-004 | Sau EVT-003; hội tụ khi thầy giới thiệu chủ nhiệm trước lớp | Đã duyệt hai nhánh; nhánh ở lại dẫn tới EVT-005, cách nối về lớp còn mở |
 | [[events/EVT-005\|Khám phá khu lưu dấu và ảnh cũ của thầy Xuân]] | EVT-005 | Trong nhánh ở lại của EVT-004, trước khi biết thầy chủ nhiệm | Đã duyệt đề cương; cách tìm được lớp sau đó còn mở |
 | [[events/EVT-006\|Chọn chỗ cạnh cửa sổ, Huy khuấy động lớp và lời dặn trước khi về]] | EVT-006 | Hội tụ hai nhánh ngày tập trung; hai ngày trước EVT-001 | Đã duyệt đề cương; lời thoại còn mở |
+
+| [[events/EVT-007\|Về nhà và trò chuyện với Hà]] | EVT-007 | Ra về lúc 11 giờ 30 sau EVT-006, trước khai giảng hai ngày | Đã duyệt đề cương; lời thoại và sinh hoạt cụ thể còn mở |
 
 ## Khi bổ sung
 

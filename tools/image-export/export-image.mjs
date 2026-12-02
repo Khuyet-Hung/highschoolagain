@@ -104,7 +104,7 @@ async function main() {
     'dry-run': { type: 'boolean' }, help: { type: 'boolean' },
   } })
   if (values.help) {
-    console.log(`Xuất ảnh từ art/ sang game/assets/images/ (đường dẫn tính từ gốc dự án).
+    console.log(`Xuất ảnh từ art/ sang src/assets/images/ (đường dẫn tính từ gốc dự án).
 
 npm.cmd run image:export -- --input art/characters/huy/sprites/huy-sprite-neutral-v001.png --output characters/huy/dong-phuc-neutral
 

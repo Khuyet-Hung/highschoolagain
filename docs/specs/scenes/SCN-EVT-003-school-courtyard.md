@@ -14,7 +14,7 @@ depends_on: [SYS-001]
 ## Bản thử đang triển khai
 
 - Mở `/?scene=evt003` hoặc chọn **Thử cảnh Phương Anh**; hướng dẫn tại [README](../../../README.md).
-- [Dữ liệu cảnh](../../../src/scenes/evt003.ts), [kịch bản Ink](../../../src/scenes/evt-003.ink), [màn thử/căn bố cục](../../../src/dev/Evt003Preview.tsx).
+- [Dữ liệu cảnh](../../../src/content/events/evt-003/evt-003.scene.ts), [kịch bản Ink](../../../src/content/events/evt-003/evt-003.ink), [màn thử/căn bố cục](../../../src/dev/previews/Evt003Preview.tsx).
 - Nền 1920 × 768 phủ không gian rộng 140,625% khung 16:9; camera đầu x=-40,625%, camera đích x=0%, y=0, scale=1. Các phần trăm tính theo viewport. Đây là thông số thử, không quy định chuẩn toàn game.
 - Phương Anh được thu nhỏ so với ảnh preview AI theo góp ý của người dùng. Từng nhóm có x, vị trí chân, chiều cao và hiện/ẩn riêng; giữ tỷ lệ ảnh nguồn. Đổi camera áp dụng cho cả không gian, UI đứng yên.
 - Hai chế độ căn bố cục cho xem khung đầu/đích không thoại, chỉnh chín lớp nhân vật và tải JSON. Thay đổi giữ trong màn thử; chưa ghi vào file source hay bản lưu tiến trình.
@@ -61,9 +61,9 @@ Không tự hard-code chuyển thẳng sang EVT-004 trong bộ hiển thị. Đ�
 
 | Lớp | Yêu cầu | Tình trạng |
 |---|---|---|
-| Sân trường | Nền không có người, đủ vùng ảnh ngoài khung nhìn đầu để dịch khung nhìn; tái sử dụng được | Đã duyệt, dùng `game/assets/images/backgrounds/san-truong/panorama.webp` |
-| Học sinh nền | Ảnh nền trong suốt, mỗi nhóm chỉnh vị trí và tỷ lệ độc lập | Đã duyệt tám nhóm, dùng `game/assets/images/characters/hoc-sinh-nen/nhom-01.webp` đến `nhom-08.webp` |
-| Phương Anh | Ảnh nền trong suốt, đủ dáng phù hợp khoảng cách xa; phối cảnh, ánh sáng và nét vẽ khớp sân trường | Đã duyệt ảnh toàn thân, dùng `game/assets/images/characters/phuong-anh/courtyard-fullbody.webp`; tỷ lệ trong cảnh đang căn |
+| Sân trường | Nền không có người, đủ vùng ảnh ngoài khung nhìn đầu để dịch khung nhìn; tái sử dụng được | Đã duyệt, dùng `src/assets/images/backgrounds/san-truong/panorama.webp` |
+| Học sinh nền | Ảnh nền trong suốt, mỗi nhóm chỉnh vị trí và tỷ lệ độc lập | Đã duyệt tám nhóm, dùng `src/assets/images/characters/hoc-sinh-nen/nhom-01.webp` đến `nhom-08.webp` |
+| Phương Anh | Ảnh nền trong suốt, đủ dáng phù hợp khoảng cách xa; phối cảnh, ánh sáng và nét vẽ khớp sân trường | Đã duyệt ảnh toàn thân, dùng `src/assets/images/characters/phuong-anh/courtyard-fullbody.webp`; tỷ lệ trong cảnh đang căn |
 | Bóng Phương Anh nếu cần | Lớp bóng riêng hoặc ghép trong ảnh nhân vật có nền trong suốt | Tùy nhu cầu hòa ảnh, chưa bắt buộc |
 | Giao diện | Thoại và bảng tên tách khỏi không gian cảnh, đứng yên khi dịch khung nhìn | Tham chiếu phong cách hiện có, chưa chốt mọi thông số |
 
@@ -107,5 +107,5 @@ Lời thoại không tốn thời gian; chuyển động khung nhìn không tự
 - `repeat: once`, `miss_policy: required` và `combination: chainable` từng được đề xuất nhưng chưa có xác nhận riêng đầy đủ; giữ là đề xuất cấu hình, không ghi thành luật đã chốt.
 - Mã địa điểm, số ưu tiên, ngày giờ khởi đầu và đường vào cảnh đầu game chưa chốt. Không dùng số 0 hoặc `null` thay cho các quyết định còn thiếu.
 - Lời thoại, nội tâm và điểm kết cảnh đã có trong EVT-003 và được chuyển sang Ink cho bản thử. Chưa nối cấu hình xét sự kiện chính thức.
-- Đã có kích thước ảnh, tọa độ và hai khung nhìn thử trong `src/scenes/evt003.ts`; bố cục code và thông số chuyển động còn chờ duyệt sau khi xem bản chạy.
+- Đã có kích thước ảnh, tọa độ và hai khung nhìn thử trong `src/content/events/evt-003/evt-003.scene.ts`; bố cục code và thông số chuyển động còn chờ duyệt sau khi xem bản chạy.
 - Bản thử dùng nút tiến thoại; lỗi tải có thông báo và nút thử lại theo SYS-001. Các vùng tương tác chính thức ngoài nút chưa được mở rộng.

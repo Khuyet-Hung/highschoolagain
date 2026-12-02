@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createGameStore } from './store'
-import type { GameSetup } from './store'
+import { createGameStore } from './gameStore'
+import type { GameSetup } from './gameStore'
 import { matchesSchedule, validateEvents } from './events'
 import type { EventDefinition } from './events'
-import { eventTestWorld } from '../dev/testEvents'
+import { eventTestWorld } from '../dev/fixtures/eventsFixture'
 
 const base: EventDefinition = { id: 'first', locationId: 'A', priority: 10, repeat: 'once', combination: 'chainable', missPolicy: 'wait' }
 function setup(events: readonly EventDefinition[], minuteOfDay = 22 * 60): GameSetup {

@@ -3,13 +3,13 @@
 ## Hai nơi lưu
 
 - `art/`: kho ảnh gốc, mẫu tham chiếu, bản thử và lịch sử phiên bản cho AI và người dùng.
-- `game/assets/images/`: bản đã tối ưu để chạy game. Chỉ xuất ảnh được chọn dùng; không sao chép toàn bộ kho `art/` sang đây.
+- `src/assets/images/`: bản đã tối ưu để chạy game. Chỉ xuất ảnh được chọn dùng; không sao chép toàn bộ kho `art/` sang đây.
 
 Yêu cầu tạo/chỉnh ảnh của dự án bao gồm lưu kết quả vào kho nguồn và ghi thông tin tương ứng. Ảnh mới mặc định chưa duyệt.
 
 ## Tự xuất khi người dùng duyệt
 
-Theo yêu cầu ngày 2026-12-01, khi người dùng duyệt một ảnh hoặc bộ ảnh dùng cho game (kể cả xác nhận ngắn như “ổn”, “ok” trong ngữ cảnh duyệt ảnh), ghi nhận đúng phiên bản rồi tự chạy `tools/image-export/` và lưu bản tối ưu vào `game/assets/images/` ngay trong lượt đó, không hỏi lại quyền nén hoặc lưu. Giữ ảnh gốc trong `art/`, mở kiểm tra bản xuất và cập nhật `assets.md` với nguồn/đích, thông số, dung lượng trước/sau và kết quả kiểm tra theo quy trình bên dưới.
+Theo yêu cầu ngày 2026-12-01, khi người dùng duyệt một ảnh hoặc bộ ảnh dùng cho game (kể cả xác nhận ngắn như “ổn”, “ok” trong ngữ cảnh duyệt ảnh), ghi nhận đúng phiên bản rồi tự chạy `tools/image-export/` và lưu bản tối ưu vào `src/assets/images/` ngay trong lượt đó, không hỏi lại quyền nén hoặc lưu. Giữ ảnh gốc trong `art/`, mở kiểm tra bản xuất và cập nhật `assets.md` với nguồn/đích, thông số, dung lượng trước/sau và kết quả kiểm tra theo quy trình bên dưới.
 
 Chỉ duyệt bố cục, ý tưởng hoặc một phần tạo hình chưa đồng nghĩa duyệt toàn bộ ảnh để dùng trong game. Concept, bộ góc mặt và ảnh chỉ dùng tham chiếu tiếp tục lưu trong `art/`; chỉ xuất khi được chọn dùng trong game. Nếu người dùng yêu cầu chỉ xem, chưa xuất hoặc không lưu, làm theo yêu cầu đó. Không tự xuất lại toàn bộ kho ảnh đã duyệt từ trước.
 
@@ -68,6 +68,6 @@ Quy tắc này áp dụng cho đầu ra mới. Ảnh cũ tại `art/references/`
 
 Tool dùng sharp cho bước thu nhỏ/nén kỹ thuật, giữ tỷ lệ và alpha, không cắt hoặc phóng lớn. Không dùng bước này để thay đổi tạo hình hoặc làm sạch ảnh thay cho quy trình tạo/chỉnh ảnh. Kích thước mặc định của tool chưa phải quy chuẩn mỹ thuật toàn game.
 
-Khi được yêu cầu tích hợp vào dự án Vite, import bản trong `game/assets/images/` từ source để Vite đóng gói; không dùng URL trực tiếp `/game/assets/images/...`. Ảnh gốc được import từ `art/` vẫn sẽ đi vào build, nên phải thay đúng tham chiếu khi thực hiện tích hợp. Không tự di chuyển kho ảnh, sửa source hoặc cấu hình build trong yêu cầu chỉ tạo/xuất ảnh.
+Khi được yêu cầu tích hợp vào dự án Vite, import bản trong `src/assets/images/` từ source để Vite đóng gói; không dùng URL trực tiếp `/src/assets/images/...`. Ảnh gốc được import từ `art/` vẫn sẽ đi vào build, nên phải thay đúng tham chiếu khi thực hiện tích hợp. Không tự di chuyển kho ảnh, sửa source hoặc cấu hình build trong yêu cầu chỉ tạo/xuất ảnh.
 
 Mã tool, cấu hình, kiểm tra và hướng dẫn ở chung trong `tools/image-export/`. Tool mới cho dự án cũng phải có thư mục riêng trong `tools/`, không rải các tệp hỗ trợ ra gốc dự án.

@@ -1,6 +1,6 @@
 # Xuất ảnh cho game
 
-Tool đọc ảnh trong `art/`, thu nhỏ và nén trước khi lưu vào `game/assets/images/`.
+Tool đọc ảnh trong `art/`, thu nhỏ và nén trước khi lưu vào `src/assets/images/`.
 Không sửa ảnh gốc. Chỉ xuất những ảnh được chỉ định; việc xuất không tự đánh dấu ảnh đã duyệt.
 
 ## Chạy
@@ -12,7 +12,7 @@ npm.cmd run image:export -- --input art/characters/huy/sprites/huy-sprite-neutra
 ```
 
 `--dry-run` thực hiện nén thử, báo kích thước và dung lượng nhưng không lưu tệp.
-Bỏ cờ này để lưu `game/assets/images/characters/huy/dong-phuc-neutral.webp`.
+Bỏ cờ này để lưu `src/assets/images/characters/huy/dong-phuc-neutral.webp`.
 Ảnh đầu vào có thể là PNG, JPEG, WebP hoặc AVIF tĩnh.
 
 ```powershell
@@ -46,11 +46,11 @@ Tool báo dung lượng trước/sau; ảnh vốn nhỏ có thể tăng dung lư
 Ảnh xuất nằm ngoài `public/`. Import ảnh từ source để Vite đưa ảnh được tham chiếu vào bản build:
 
 ```ts
-// Ví dụ từ src/dev/testScene.ts
-import huy from '../../game/assets/images/characters/huy/dong-phuc-neutral.webp'
+// Ví dụ từ src/dev/fixtures/sceneFixture.ts
+import huy from '../../assets/images/characters/huy/dong-phuc-neutral.webp'
 ```
 
-Không dùng chuỗi URL `/game/assets/images/...` trực tiếp vì Vite không phục vụ thư mục này như `public/`.
+Không dùng chuỗi URL `/src/assets/images/...` trực tiếp vì Vite không phục vụ thư mục này như `public/`.
 Không import lại ảnh gốc trong `art/` nếu muốn bản build dùng ảnh tối ưu.
 Tool chỉ xuất ảnh; chưa tự đổi import của cảnh hiện có, chưa chuyển hoặc xóa kho ảnh cũ.
 

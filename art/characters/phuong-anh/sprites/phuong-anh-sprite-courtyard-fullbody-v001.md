@@ -13,7 +13,7 @@
 
 ## Bản xuất cho game
 
-- Đích: [courtyard-fullbody.webp](../../../../game/assets/images/characters/phuong-anh/courtyard-fullbody.webp).
+- Đích: [courtyard-fullbody.webp](../../../../src/assets/images/characters/phuong-anh/courtyard-fullbody.webp).
 - Tool: `tools/image-export/`, WebP chất lượng 85, giới hạn nhân vật 2048 × 2048; bản xuất giữ kích thước 1024 × 1536 và alpha.
 - Lệnh: `npm.cmd run image:export -- --input art/characters/phuong-anh/sprites/phuong-anh-sprite-courtyard-fullbody-v001.png --output characters/phuong-anh/courtyard-fullbody`.
 - Nén thử rồi xuất thành công: 1.524.615 → 92.954 byte, giảm 93,9%. Giữ nguyên ảnh nguồn.

@@ -1,6 +1,6 @@
 # Quy tắc vận hành game đã chốt
 
-Cập nhật: 30/11/2026. Tài liệu ghi nhận các quyết định đã được người dùng xác nhận về sự kiện, thời gian, di chuyển, ngủ, minigame và lưu tiến trình. Bộ công nghệ được lưu tại [TECH_STACK.md](TECH_STACK.md). Demo chưa phải ưu tiên hiện tại; chưa chốt phạm vi hoặc bắt đầu triển khai.
+Cập nhật: 02/12/2026. Tài liệu ghi nhận các quyết định đã được người dùng xác nhận về sự kiện, thời gian, di chuyển, ngủ, minigame và lưu tiến trình. Bộ công nghệ được lưu tại [TECH_STACK.md](TECH_STACK.md). Các hệ thống đã có bản thử được ghi tại [README.md](README.md); phạm vi demo truyện chưa chốt.
 
 Các đặc tả kỹ thuật được tổ chức tại [mục lục tài liệu](docs/README.md). Chi tiết chạy từng cảnh không thay thế luật chung trong tài liệu này.
 
@@ -101,15 +101,21 @@ Các con số trên chỉ minh họa công thức, chưa quy định khoảng c�
 
 ## Ngủ và báo thức
 
-Người chơi chủ động chọn ngủ và đặt giờ báo thức để chọn thời điểm thức dậy. Báo thức tính theo lần tiếp theo đồng hồ chạm giờ đã chọn.
+Từ 21:00 khi ở trong phòng, người chơi có lựa chọn **Đi ngủ**, sau đó đặt giờ báo thức. Báo thức tính theo lần tiếp theo đồng hồ chạm giờ đã chọn. Bản đầu giữ lựa chọn qua nửa đêm đến trước 06:00 để có thể ngủ khi thức khuya; đây là mốc thử có thể điều chỉnh.
 
-| Giờ bắt đầu ngủ | Báo thức | Thời điểm thức dậy |
+| Giờ bắt đầu ngủ | Báo thức | Thời điểm báo thức |
 |---|---|---|
 | 23:00 | 06:00 | 06:00 ngày hôm sau |
 | 02:00 | 08:00 | 08:00 cùng ngày |
 | 06:00 | 06:00 | 06:00 ngày hôm sau, ngủ 24 giờ |
 
-Trước khi xác nhận ngủ, hiển thị ngày giờ thức dậy và tổng thời gian ngủ dự kiến để người chơi kiểm tra.
+Trước khi xác nhận ngủ, hiển thị ngày giờ báo thức, tổng thời gian ngủ dự kiến và các mức dậy trễ có thể xảy ra. Bảng trên minh họa phép tính lần báo thức tiếp theo; ví dụ 06:00 bằng 06:00 không mở quyền đi ngủ ngoài khung giờ cho phép.
+
+Đến giờ báo thức, chơi mini game thanh màu: vạch chạy qua lại, người chơi chốt một lần. Vào xanh thì dậy đúng giờ; các vùng càng xa xanh thì dậy càng trễ. Ngủ ít làm vùng xanh hẹp hơn; tốc độ giữ cố định và luôn có vùng xanh có thể thắng. Không yêu cầu chơi lại khi trượt.
+
+Bản đầu dùng xanh +0 phút, vàng +15, cam +30, đỏ +60. Đây là thông số để thử cân bằng. Thời gian ngủ dùng tính độ khó là khoảng từ lúc đi ngủ đến giờ báo thức, chưa cộng phần trễ. Khi hoàn tất, cộng cả thời gian ngủ và trễ, tự động lưu rồi xét sự kiện ở giờ thức thực tế. Không có hình phạt riêng ngoài việc mất thời gian, trừ khi nội dung sự kiện được duyệt sau này quy định.
+
+Trước lượt ngủ lưu checkpoint trước khi ngủ. Thoát mini game hoặc đóng game giữa lượt khôi phục checkpoint này. Chi tiết trạng thái và thông số bản đầu tại [SYS-002](docs/specs/systems/SYS-002-sleep-and-wake.md).
 
 ## Minigame
 

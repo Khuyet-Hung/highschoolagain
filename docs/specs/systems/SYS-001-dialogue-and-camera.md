@@ -13,7 +13,7 @@ Thiết kế hành vi dùng chung cho các cảnh có lời thoại và chuyển
 
 ## Triển khai và kiểm chứng
 
-- Mã nguồn: [logic tiến thoại](../../../src/scene/playback.ts), [bộ hiển thị React](../../../src/scene/ScenePlayer.tsx), [kiểu dữ liệu cảnh](../../../src/scene/types.ts).
+- Mã nguồn: [logic tiến thoại](../../../src/runtime/scene/scenePlayback.ts), [bộ hiển thị React](../../../src/runtime/scene/ScenePlayer.tsx), [kiểu dữ liệu cảnh](../../../src/runtime/scene/sceneTypes.ts).
 - `npm.cmd run build` thành công; `npm.cmd test` đạt 6 kiểm thử logic; hai kiểm thử trình duyệt tại [tests/scene.spec.ts](../../../tests/scene.spec.ts) đạt trên Edge.
 - Đã kiểm tra hiện hết câu trước khi tiến bước, giữ dấu tiếng Việt, bỏ thao tác khi chuyển khung nhìn, giao diện thoại cố định, ẩn tên khi là nội tâm, chuyển tức thời và khởi tạo lại cảnh.
 - Đã xem ảnh chụp giao diện máy tính. Màn thử dùng ảnh đã duyệt và văn bản thử được ghi rõ, không thay thế EVT-003.

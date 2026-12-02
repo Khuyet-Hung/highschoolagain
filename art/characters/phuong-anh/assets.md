@@ -23,7 +23,7 @@ Duyệt khuôn mặt không đồng nghĩa đã hoàn thiện độ ổn định
 
 - [phuong-anh-sprite-courtyard-fullbody-v001.png](sprites/phuong-anh-sprite-courtyard-fullbody-v001.png), PNG RGBA 1024 × 1536; `da-duyet`, người dùng xác nhận “đồng ý” ngày 2026-12-01.
 - Đứng hơi nghiêng, mặt và mắt nhìn sang phải, hai tay thả; dùng làm lớp nhân vật đứng xa trên nền sân trường đã duyệt. Giày tối màu được duyệt cùng ảnh.
-- Đã tự xuất bằng `tools/image-export/`: [courtyard-fullbody.webp](../../../game/assets/images/characters/phuong-anh/courtyard-fullbody.webp), 1024 × 1536, WebP chất lượng 85, giữ alpha; 1.524.615 → 92.954 byte, giảm 93,9%.
+- Đã tự xuất bằng `tools/image-export/`: [courtyard-fullbody.webp](../../../src/assets/images/characters/phuong-anh/courtyard-fullbody.webp), 1024 × 1536, WebP chất lượng 85, giữ alpha; 1.524.615 → 92.954 byte, giảm 93,9%.
 - Công cụ, prompt cuối, tham chiếu và kiểm tra bản xuất tại [ghi chú v001](sprites/phuong-anh-sprite-courtyard-fullbody-v001.md). Đã kiểm tra trên nền kem và đối chiếu alpha không đổi; chưa ghép vào sân trường.
 
 - Concept tạo bằng image_gen tích hợp, dùng [concept Huy](../huy/concepts/huy-concept-v002.png) chỉ để tham chiếu phong cách. Prompt cuối, nguồn ảnh sinh và phạm vi duyệt: [phuong-anh-concept-v001.md](concepts/phuong-anh-concept-v001.md).

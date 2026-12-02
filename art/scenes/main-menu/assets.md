@@ -3,7 +3,7 @@
 ## Mẫu được chọn để triển khai
 
 - Ngày 2026-12-01 người dùng gửi lại ảnh v001, xác nhận “thôi dùng ảnh này” và yêu cầu làm menu game trước: `da-duyet` cho hướng menu v001, gồm chữ serif, màu xanh/kem và bố cục sân trường. V002 không được chọn.
-- Đã dựng menu tương tác bằng React/CSS trong [GameApp](../../../src/ui/GameApp.tsx) và [menu.css](../../../src/ui/menu.css); chữ/nút là HTML thật, lá và gạch trang trí là SVG.
+- Đã dựng menu tương tác bằng React/CSS trong [GameApp](../../../src/app/GameApp.tsx) và [menu.css](../../../src/features/menu/menu.css); chữ/nút là HTML thật, lá và gạch trang trí là SVG.
 - Dùng [nền sạch tách từ mẫu](../../backgrounds/menu-chinh/menu-chinh-background-v001.png) và [danh mục/nén](../../backgrounds/menu-chinh/assets.md); không import ảnh concept có chữ vào game.
 - Trang gốc mở menu; Bắt đầu chạy nội dung EVT-003 hiện có, Cài đặt lưu tốc độ chữ và lựa chọn âm thanh, Giới thiệu mở hộp thoại, icon toàn màn hình dùng API trình duyệt. Tải game hiện báo chưa có bản lưu cho phần truyện này, Tiếp tục bị khóa. Chưa nối lưu/tải tiến trình truyện hoặc nhạc nền.
 - Màn phát triển được tách sang `/dev` trong Vite dev; bản build không đóng gói các màn thử và ảnh Huy chỉ dùng thử.

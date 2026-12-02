@@ -79,6 +79,6 @@ Tiếp tục từ tài nguyên và xác nhận đã có. Yêu cầu sửa một 
 - Với cảnh ghép lớp, ghi kích thước khung, thứ tự lớp, đường dẫn ảnh, vị trí, tỷ lệ và điểm neo đủ để tái dựng bố cục. Nếu dùng phần trăm, ghi rõ chúng tính theo khung cảnh hay kích thước ảnh.
 - Tách tài nguyên đang dùng khỏi nguồn cũ và ảnh kiểm tra lưu trữ; giữ phiên bản được chọn và cập nhật các liên kết khi di chuyển tệp.
 - Ghi thông số của cảnh như thông số cảnh; không tự biến chúng thành quy chuẩn toàn game. Duyệt hình ảnh không đồng nghĩa duyệt mọi dữ kiện truyện hoặc cho phép tích hợp vào engine.
-- Khi người dùng duyệt tài nguyên dùng cho game, tự dùng `tools/image-export/` để tối ưu và lưu vào `game/assets/images/`, rồi kiểm tra và ghi danh mục theo [quy tắc lưu và xuất ảnh](asset-storage-workflow.md), không hỏi lại quyền xuất. Bản xem ghép chỉ dùng kiểm tra tiếp tục lưu trong `art/`. Tích hợp source là bước riêng theo yêu cầu đã có.
+- Khi người dùng duyệt tài nguyên dùng cho game, tự dùng `tools/image-export/` để tối ưu và lưu vào `src/assets/images/`, rồi kiểm tra và ghi danh mục theo [quy tắc lưu và xuất ảnh](asset-storage-workflow.md), không hỏi lại quyền xuất. Bản xem ghép chỉ dùng kiểm tra tiếp tục lưu trong `art/`. Tích hợp source là bước riêng theo yêu cầu đã có.
 
 **Kết quả:** cảnh có thể tái dựng, tài nguyên truy xuất được và phạm vi duyệt rõ ràng.

@@ -18,7 +18,7 @@ Skill này quản lý mỹ thuật của dự án; dùng skill `imagegen` và c�
 - Khi thiết kế nhân vật mới hoặc tiếp tục hoàn thiện bộ nhân vật, đọc và áp dụng [quy trình thiết kế nhân vật](references/character-design-workflow.md). Quy trình này dừng ở bộ tài nguyên nhân vật; chưa bao gồm ghép bối cảnh hoặc tích hợp vào game. Với yêu cầu sửa một ảnh cụ thể, thực hiện đúng phần liên quan, không bắt đầu lại toàn bộ quy trình.
 - Khi tạo cảnh gồm nhân vật và bối cảnh, đọc và áp dụng [quy trình tạo cảnh](references/scene-creation-workflow.md), phân biệt cảnh hội thoại ghép lớp với CG. Tái sử dụng mẫu nhân vật và địa điểm đã duyệt; quy trình tạo cảnh không tự cho phép thiết kế lại nhân vật, viết truyện hoặc tích hợp vào engine.
 - Khi ảnh có Huy, đọc [references/huy.md](references/huy.md) và hồ sơ `story/characters/CHR-003.md` tính từ gốc dự án. Nhân vật khác: tìm hồ sơ và ảnh mẫu tương ứng bằng `rg`; không lấy diện mạo Huy áp cho mọi người.
-- Mọi đường dẫn `art/...`, `story/...`, `tools/...` và `game/...` trong tài liệu tham chiếu tính từ gốc dự án. Kiểm tra ảnh tồn tại và mở xem trước khi dùng, không chỉ đọc tên tệp.
+- Mọi đường dẫn `art/...`, `story/...`, `tools/...` và `src/...` trong tài liệu tham chiếu tính từ gốc dự án. Kiểm tra ảnh tồn tại và mở xem trước khi dùng, không chỉ đọc tên tệp.
 - Dùng ảnh được duyệt làm nguồn nhận diện. Nếu chỉ có bản thử, có thể tiếp tục bản thử đó khi phù hợp yêu cầu, nhưng phải giữ trạng thái chưa duyệt. Nếu thiếu ảnh nhận diện, không hứa giữ đúng mặt; xin ảnh khi đó là điều kiện bắt buộc, hoặc tạo concept khi người dùng yêu cầu thiết kế mới.
 
 ## Tạo hoặc chỉnh ảnh
@@ -29,7 +29,7 @@ Skill này quản lý mỹ thuật của dự án; dùng skill `imagegen` và c�
 4. Với thay đổi biểu cảm, tóc hoặc trang phục của sprite, ưu tiên chỉnh ảnh gốc phù hợp thay vì tạo lại toàn bộ. Khóa các phần không được yêu cầu đổi. Với CG góc mới, dùng mẫu chuẩn có góc gần nhất và giữ cấu trúc khuôn mặt; không hứa độ giống tuyệt đối.
 5. Tạo ảnh bằng công cụ, rồi xem kết quả thực tế. Đối chiếu nhận diện và chất liệu với mẫu, kiểm tra tay, mắt, trang phục, phối cảnh và góc nhìn của Hưng. Tách khác biệt do biểu cảm/ánh sáng khỏi thay đổi cấu trúc mặt.
 6. Nếu nhận diện hoặc yêu cầu chính sai, chỉnh có mục tiêu bằng cả ảnh kết quả và mẫu gốc khi công cụ cho phép. Tối đa hai lượt sửa tự động sau lần đầu cho một đầu ra, trừ khi người dùng yêu cầu khác. Nếu vẫn sai, trình bản thử kèm điểm chưa đạt để người dùng quyết định, không tiếp tục vô hạn hoặc báo đã đạt.
-7. Lưu ảnh gốc và thông tin vào `art/` theo quy tắc lưu ảnh, kể cả bản thử chưa đạt. Khi người dùng duyệt ảnh dùng cho game, tự chạy `tools/image-export/`, lưu bản tối ưu vào `game/assets/images/`, kiểm tra bản xuất và cập nhật danh mục theo [quy tắc lưu và xuất ảnh](references/asset-storage-workflow.md); không hỏi lại quyền xuất. Việc xuất tài nguyên không tự cho phép sửa mã nguồn để tích hợp cảnh.
+7. Lưu ảnh gốc và thông tin vào `art/` theo quy tắc lưu ảnh, kể cả bản thử chưa đạt. Khi người dùng duyệt ảnh dùng cho game, tự chạy `tools/image-export/`, lưu bản tối ưu vào `src/assets/images/`, kiểm tra bản xuất và cập nhật danh mục theo [quy tắc lưu và xuất ảnh](references/asset-storage-workflow.md); không hỏi lại quyền xuất. Việc xuất tài nguyên không tự cho phép sửa mã nguồn để tích hợp cảnh.
 
 ## Duyệt và lưu
 

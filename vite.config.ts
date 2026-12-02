@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [react(), inkPlugin(), VitePWA({
     strategies: 'injectManifest',
-    srcDir: 'src/offline',
+    srcDir: 'src/features/offline',
     filename: 'sw.ts',
     injectRegister: false,
     registerType: 'prompt',

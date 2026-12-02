@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"map-guide","type":"text","text":"# Bản đồ địa điểm — BỐ TRÍ ĐÃ DUYỆT\nChỉ có 5 địa điểm đã chốt. Vị trí tương đối và các trục đường nối dưới đây đã được duyệt. Không theo tỷ lệ, không chỉ hướng địa lý. Thời gian hai chiều ghi trên đường nối, theo bước 5 phút; đi ngang không bắt buộc ghé địa điểm.\nNguồn: [[Địa điểm]].","x":0,"y":-300,"width":1180,"height":220},
+		{"id":"map-home","type":"text","text":"## Nhà Hưng\nVị trí đã chốt: bên trái sơ đồ.\n[[Địa điểm|Ghi chú địa điểm]]","x":0,"y":0,"width":280,"height":150,"color":"4"},
+		{"id":"map-shop","type":"text","text":"## Tiệm tạp hóa\nĐã chốt: gần nhà Hưng.\nĐã chốt: dưới nhà trên sơ đồ.\n[[Địa điểm|Ghi chú địa điểm]]","x":0,"y":310,"width":280,"height":170,"color":"4"},
+		{"id":"map-school","type":"text","text":"## Trường\nĐã chốt: gần biển.\nĐã chốt: bên phải sơ đồ.\n[[Địa điểm|Ghi chú địa điểm]]","x":900,"y":0,"width":280,"height":170,"color":"5"},
+		{"id":"map-beach","type":"text","text":"## Bãi biển công cộng\nĐã chốt: phía dưới trường.\n[[Địa điểm|Ghi chú địa điểm]]","x":900,"y":310,"width":280,"height":170,"color":"6"},
+		{"id":"map-sea","type":"text","text":"# BIỂN\nDải biển minh họa cho bố cục đã duyệt, không phải địa điểm thứ sáu.","x":0,"y":590,"width":1180,"height":130,"color":"6"},
+		{"id":"map-net","type":"text","text":"## Tiệm net\nĐã chốt: giữa nhà và trường.\n[[Địa điểm|Ghi chú địa điểm]]","x":450,"y":0,"width":280,"height":150,"color":"3"}
+	],
+	"edges":[
+		{"id":"map-road-home-shop","fromNode":"map-home","fromSide":"bottom","toNode":"map-shop","toSide":"top","toEnd":"none","label":"5 phút · hai chiều"},
+		{"id":"map-road-home-net","fromNode":"map-home","fromSide":"right","toNode":"map-net","toSide":"left","toEnd":"none","label":"5 phút · hai chiều"},
+		{"id":"map-road-net-school","fromNode":"map-net","fromSide":"right","toNode":"map-school","toSide":"left","toEnd":"none","label":"10 phút · hai chiều"},
+		{"id":"map-road-school-beach","fromNode":"map-school","fromSide":"bottom","toNode":"map-beach","toSide":"top","toEnd":"none","label":"5 phút · hai chiều"}
+	]
+}

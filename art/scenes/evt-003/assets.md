@@ -2,8 +2,8 @@
 
 ## Bản thử bằng code
 
-- Ngày 2026-12-01 người dùng đồng ý dựng bản chạy bằng lớp riêng. [Dữ liệu cảnh](../../../src/scenes/evt003.ts) dùng WebP của nền, Phương Anh và cả tám nhóm đã duyệt, không dùng ảnh ghép AI làm nền.
-- [Màn thử](../../../src/dev/Evt003Preview.tsx) mở bằng `/?scene=evt003`. Có chế độ chạy Ink, căn hai khung nhìn, chỉnh x/vị trí chân/chiều cao và hiện/ẩn từng lớp, tải bố cục JSON.
+- Ngày 2026-12-01 người dùng đồng ý dựng bản chạy bằng lớp riêng. [Dữ liệu cảnh](../../../src/content/events/evt-003/evt-003.scene.ts) dùng WebP của nền, Phương Anh và cả tám nhóm đã duyệt, không dùng ảnh ghép AI làm nền.
+- [Màn thử](../../../src/dev/previews/Evt003Preview.tsx) mở bằng `/?scene=evt003`. Có chế độ chạy Ink, căn hai khung nhìn, chỉnh x/vị trí chân/chiều cao và hiện/ẩn từng lớp, tải bố cục JSON.
 - Phương Anh được thu nhỏ trong bố cục code theo góp ý trước đó; các con số trong code là đề xuất thử, chưa phải kết quả duyệt cuối. Chưa sửa các ảnh nguồn.
 
 ## Tài nguyên nguồn đã duyệt
@@ -14,7 +14,7 @@
 
 ## Học sinh nền đã duyệt
 
-- [Tấm ba nhóm học sinh v001](../../characters/hoc-sinh-nen/sprites/hoc-sinh-nen-ba-nhom-v001.png), bảy người, nền trong suốt; `da-duyet`, người dùng xác nhận “ok” ngày 2026-12-01. Theo yêu cầu tiếp theo đã cắt riêng thành nhóm 01–03 và xuất `game/assets/images/characters/hoc-sinh-nen/nhom-01.webp` đến `nhom-03.webp`, kiểm tra alpha; bản game gộp `ba-nhom.webp` đã xóa. Tấm PNG nguồn vẫn giữ.
+- [Tấm ba nhóm học sinh v001](../../characters/hoc-sinh-nen/sprites/hoc-sinh-nen-ba-nhom-v001.png), bảy người, nền trong suốt; `da-duyet`, người dùng xác nhận “ok” ngày 2026-12-01. Theo yêu cầu tiếp theo đã cắt riêng thành nhóm 01–03 và xuất `src/assets/images/characters/hoc-sinh-nen/nhom-01.webp` đến `nhom-03.webp`, kiểm tra alpha; bản game gộp `ba-nhom.webp` đã xóa. Tấm PNG nguồn vẫn giữ.
 - Nguồn, prompt và kiểm tra alpha tại [danh mục học sinh nền](../../characters/hoc-sinh-nen/assets.md).
 
 ## Bản xem có học sinh nền

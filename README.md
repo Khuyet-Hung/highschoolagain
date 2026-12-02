@@ -24,7 +24,20 @@ Trang gốc `/` là menu chính theo mẫu v001 đã chọn: nền sân trườn
 
 Màn thử kỹ thuật được chuyển sang `/dev` khi chạy Vite dev. Bản build chỉ có giao diện game; mã và tài nguyên chỉ dùng DEV không được đóng gói. Các hướng dẫn thử SYS-001/Ink/trạng thái/sự kiện/lưu phía dưới áp dụng sau khi mở `/dev`.
 
-Menu: `src/ui/GameApp.tsx`, `src/ui/menu.css`; điều hướng game/phát triển: `src/App.tsx`; công cụ phát triển: `src/dev/DevApp.tsx`.
+Menu và các hộp thoại: `src/features/menu/`; điều phối màn hình game: `src/app/GameApp.tsx`; điều hướng game/phát triển: `src/app/App.tsx`; công cụ phát triển: `src/dev/DevApp.tsx`.
+
+## Bản thử bản đồ di chuyển
+
+Từ menu chính, bấm **Thử bản đồ**, hoặc mở `/?map=1`. Dùng ảnh v004 đã duyệt và năm điểm bấm: nhà Hưng, tiệm tạp hóa, tiệm net, trường, bãi biển. Chọn địa điểm để xem thời lượng/giờ đến, rồi bấm **Đi đến**. Chọn nơi hiện tại không tốn thời gian. Dấu vị trí đổi sau khi ghi tự động lưu thành công; lỗi ghi cho phép thử lại mà chưa di chuyển.
+
+Các tuyến dùng thời lượng đã duyệt trong `story/Địa điểm.md`: nhà–tạp hóa 5 phút, nhà–net 5 phút, net–trường 10 phút, trường–biển 5 phút, hai chiều. Các điểm khác cộng thời gian dọc các trục nối. Đi ngang không tạo lần đến hoặc xét sự kiện tại nơi trung gian. Không suy ra khoảng cách hoặc tốc độ từ các giá trị này.
+
+Đây là bản thử giao diện riêng, chưa nối EVT-004 đến EVT-007, chưa có ảnh khám phá bên trong địa điểm. Mỗi lần mở lại bản thử bắt đầu tại nhà lúc 13:00 ngày kỹ thuật 01/01/2000; không quy định giờ bắt đầu của truyện. Dữ liệu lưu riêng với `contentId: map-preview-v1`; chưa có giao diện tải bản lưu của bản đồ. Đi đến đi qua `WorldActions.confirm → SaveSession.applyResult`, nên hệ thống xét sự kiện sau khi cập nhật giờ đến; bản thử chưa khai báo sự kiện truyện.
+
+- `src/game/locations.ts`: địa điểm, tọa độ nhãn và thời lượng tuyến.
+- `src/features/map/LocationMap.tsx`: giao diện nhận session/actions để dùng lại khi nối mạch truyện.
+- `src/features/map/MapPreview.tsx`: phiên thử riêng; `src/features/map/location-map.css`: bố cục máy tính/điện thoại.
+- `tests/map.spec.ts`: chọn/xác nhận, khóa nơi hiện tại, bấm hai lần, bàn phím, kích thước cảm ứng và ảnh kiểm tra ba cỡ màn hình.
 
 ## Bản thử EVT-003 — nhìn thấy Phương Anh
 
@@ -34,9 +47,9 @@ Chọn **Thử cảnh Phương Anh**, hoặc mở `/?scene=evt003` trên địa 
 
 Các chỉnh sửa bố cục giữ trong màn thử khi chuyển giữa hai khung hoặc chạy lại kịch bản. Dùng **Tải bố cục JSON** để giữ thông số trước khi rời màn thử; chưa có chức năng nhập JSON hay ghi ngược vào source. Đây là tọa độ thử, chưa phải bố cục cuối được duyệt.
 
-- `src/scenes/evt-003.ink`: bản chạy của kịch bản đã duyệt trong `story/events/EVT-003.md`.
-- `src/scenes/evt003.ts`: import các WebP đã tối ưu, thông số hai camera và vị trí chín lớp nhân vật.
-- `src/dev/Evt003Preview.tsx`: màn xem/chỉnh bố cục và tải JSON.
+- `src/content/events/evt-003/evt-003.ink`: bản chạy của kịch bản đã duyệt trong `story/events/EVT-003.md`.
+- `src/content/events/evt-003/evt-003.scene.ts`: import các WebP đã tối ưu, thông số hai camera và vị trí chín lớp nhân vật.
+- `src/dev/previews/Evt003Preview.tsx`: màn xem/chỉnh bố cục và tải JSON.
 - `tests/evt003.spec.ts`: kiểm tra kịch bản, camera, tài nguyên, căn bố cục và chạy lại.
 
 ```powershell
@@ -50,23 +63,55 @@ Kiểm tra trình duyệt dùng Microsoft Edge đã cài trên Windows, chạy n
 
 ## Mã nguồn
 
-Tool thu nhỏ/nén ảnh trước khi lưu vào `game/assets/images/`: xem [hướng dẫn xuất ảnh](tools/image-export/README.md). Chạy `npm.cmd run image:export -- --help` để xem tùy chọn; cấu hình tại `tools/image-export/config.json`.
+```text
+src/
+├── main.tsx              # Điểm khởi chạy
+├── app/                  # Điều hướng, điều phối màn hình và CSS nền
+├── assets/               # Tài nguyên đã tối ưu để chạy game
+├── runtime/
+│   ├── scene/            # Bộ phát cảnh, thoại và camera
+│   └── ink/              # Kết nối Ink với bộ phát cảnh
+├── game/                 # Luật, thời gian, trạng thái và điều phối hành động
+├── features/
+│   ├── menu/
+│   ├── map/
+│   ├── saves/
+│   └── offline/
+├── minigames/
+│   └── alarm-clock/      # Minigame đồng hồ báo thức bằng React
+├── content/events/       # Nội dung chạy game, mỗi sự kiện một thư mục
+├── dev/
+│   ├── DevApp.tsx
+│   ├── panels/           # Màn thử hệ thống
+│   ├── previews/         # Xem và căn bố cục cảnh
+│   └── fixtures/         # Dữ liệu và kịch bản thử
+└── types/                # Khai báo kiểu cho tài nguyên
+```
 
-- `src/scene/types.ts`: dữ liệu cảnh, lớp ảnh, nội dung thoại/nội tâm và cấu hình.
-- `src/scene/playback.ts`: logic tiến thoại thuần TypeScript, không phụ thuộc React hay đồng hồ game.
-- `src/scene/ScenePlayer.tsx`: tải ảnh, hiển thị chữ và chuyển cả không gian cảnh; giao diện thoại nằm ngoài lớp chuyển động.
-- `src/dev/testScene.ts`: dữ liệu thử, dùng nền sân trường WebP hiện có và sprite Huy đã duyệt. Đường dẫn nền mockup cũ không còn tồn tại đã được thay. Văn bản và tọa độ thử không phải kịch bản hoặc thông số chính thức của EVT-003.
-- `src/ink/InkSession.ts`: đọc nội dung Ink thành các bước hiển thị, dừng ở lựa chọn và chạy nhánh được chọn.
-- `src/ink/InkScenePlayer.tsx`: nối từng đoạn Ink với bộ hiển thị; giữ khung nhìn khi chuyển nhánh.
+Component và class dùng PascalCase (`AlarmClockGame.tsx`, `SaveSession.ts`); module logic dùng camelCase, đặt rõ chức năng (`gameStore.ts`, `saveDocument.ts`). Thư mục, CSS và Ink dùng kebab-case. Nội dung sự kiện giữ mã thống nhất, ví dụ `content/events/evt-003/evt-003.ink` và `evt-003.scene.ts`. Unit test đặt cạnh module được kiểm tra; kiểm thử trình duyệt nằm trong `tests/`.
+
+Mỗi minigame có thư mục riêng trong `src/minigames/`, dù dùng React hay Phaser. Minigame nhận dữ liệu và trả thao tác/kết quả cho hệ thống game chính; việc áp dụng thời gian, phần thưởng và lưu tiến trình do hệ thống game chính điều phối. Chỉ tách phần dùng chung khi nhiều trò thực sự cần dùng; chưa có minigame Phaser hoặc lớp tích hợp Phaser trong bản hiện tại.
+
+Ảnh gốc và thông tin mỹ thuật nằm trong `art/`; bản xuất dùng trong game nằm trong `src/assets/`. Không còn thư mục `game/` ở gốc dự án. Hồ sơ cốt truyện tiếp tục nằm trong `story/`, đặc tả trong `docs/`.
+
+Tool thu nhỏ/nén ảnh trước khi lưu vào `src/assets/images/`: xem [hướng dẫn xuất ảnh](tools/image-export/README.md). Chạy `npm.cmd run image:export -- --help` để xem tùy chọn; cấu hình tại `tools/image-export/config.json`.
+
+- `src/runtime/scene/sceneTypes.ts`: dữ liệu cảnh, lớp ảnh, nội dung thoại/nội tâm và cấu hình.
+- `src/runtime/scene/scenePlayback.ts`: logic tiến thoại thuần TypeScript, không phụ thuộc React hay đồng hồ game.
+- `src/runtime/scene/ScenePlayer.tsx`: tải ảnh, hiển thị chữ và chuyển cả không gian cảnh; giao diện thoại nằm ngoài lớp chuyển động.
+- `src/dev/fixtures/sceneFixture.ts`: dữ liệu thử, dùng nền sân trường WebP hiện có và sprite Huy đã duyệt. Đường dẫn nền mockup cũ không còn tồn tại đã được thay. Văn bản và tọa độ thử không phải kịch bản hoặc thông số chính thức của EVT-003.
+- `src/runtime/ink/InkSession.ts`: đọc nội dung Ink thành các bước hiển thị, dừng ở lựa chọn và chạy nhánh được chọn.
+- `src/runtime/ink/InkScenePlayer.tsx`: nối từng đoạn Ink với bộ hiển thị; giữ khung nhìn khi chuyển nhánh.
 - `tools/ink-plugin.ts`: biên dịch `.ink` trong Vite khi phát triển và build, không đưa compiler vào mã chạy trên trình duyệt.
-- `src/game/store.ts`: Zustand store dùng chung, cập nhật thời gian, địa điểm, mã lần đến, quan hệ và cờ qua kết quả hành động.
-- `src/game/time.ts`: kiểm tra ngày giờ, cộng phút và hiển thị lịch tiếng Việt độc lập với múi giờ máy.
-- `src/game/actions.ts`: tính thời lượng di chuyển/ngủ, tạo bản xem trước và xác nhận qua `SaveSession`.
+- `src/game/gameStore.ts`: Zustand store dùng chung, cập nhật thời gian, địa điểm, mã lần đến, quan hệ và cờ qua kết quả hành động.
+- `src/game/gameTime.ts`: kiểm tra ngày giờ, cộng phút và hiển thị lịch tiếng Việt độc lập với múi giờ máy.
+- `src/game/worldActions.ts`: tính thời lượng di chuyển/ngủ, tạo bản xem trước và xác nhận qua `SaveSession`.
 - `src/game/events.ts`: điều kiện sự kiện, lịch/khung giờ, ưu tiên, giới hạn lặp, lịch sử hoàn thành và kiểm tra cấu hình.
-- `src/game/snapshot.ts`: kiểm tra và dựng lại dữ liệu thế giới/tiến trình từ bản lưu.
-- `src/saves/`: định dạng tệp có phiên bản, repository IndexedDB qua idb và bộ điều phối lưu/tải.
-- `src/offline/`: service worker lưu tài nguyên và trạng thái tải/kiểm tra nội dung offline.
-- `src/dev/testWorld.ts`: cấu hình trạng thái thử, không quy định ngày bắt đầu hoặc chỉ số chính thức của truyện.
+- `src/game/gameSnapshot.ts`: kiểm tra và dựng lại dữ liệu thế giới/tiến trình từ bản lưu.
+- `src/features/saves/`: định dạng tệp có phiên bản, repository IndexedDB qua idb và bộ điều phối lưu/tải.
+- `src/features/offline/`: service worker lưu tài nguyên và trạng thái tải/kiểm tra nội dung offline.
+- `src/minigames/alarm-clock/AlarmClockGame.tsx`: giao diện minigame báo thức; luật tính kết quả ngủ nằm trong `src/game/sleep.ts`.
+- `src/dev/fixtures/worldFixture.ts`: cấu hình trạng thái thử, không quy định ngày bắt đầu hoặc chỉ số chính thức của truyện.
 
 Mỗi bước là `thought`, `speech`, `camera` hoặc `choices`. Chỉ `speech` hiển thị bảng tên. Chỉ dẫn dựng cảnh cần chuyển thành bước tương ứng, không đưa vào nội dung hộp thoại. Văn bản được tách theo grapheme để giữ dấu tiếng Việt đi cùng chữ.
 
@@ -76,7 +121,7 @@ Mỗi bước là `thought`, `speech`, `camera` hoặc `choices`. Chỉ `speech`
 
 ## Thử kịch bản Ink
 
-Chạy ứng dụng rồi bấm **Thử kịch bản Ink**. Nguồn thử là `src/dev/ink-test.ink`; lời thoại, biến và lựa chọn chỉ dùng kiểm tra tích hợp.
+Chạy ứng dụng rồi bấm **Thử kịch bản Ink**. Nguồn thử là `src/dev/fixtures/ink-test.ink`; lời thoại, biến và lựa chọn chỉ dùng kiểm tra tích hợp.
 
 Quy ước tag ban đầu, mỗi dòng xuất ra cần đúng một tag:
 
@@ -116,7 +161,7 @@ API Zustand sử dụng theo tài liệu chính thức: [createStore](https://zu
 
 ## Thử hệ thống sự kiện
 
-Bấm **Thử hệ thống sự kiện**, sau đó hoàn tất hoạt động 5 phút để đến 22:00. Sự kiện đầu tự mở và chạy qua Ink. Khi người chơi đọc hết cảnh, callback hoàn thành ghi lịch sử và áp dụng kết quả, rồi tự chọn sự kiện tiếp theo theo trạng thái mới. Màn thử dùng `src/dev/testEvents.ts` và `src/dev/event-test.ink`; không cấu hình lại các sự kiện `EVT-*` trong kho truyện.
+Bấm **Thử hệ thống sự kiện**, sau đó hoàn tất hoạt động 5 phút để đến 22:00. Sự kiện đầu tự mở và chạy qua Ink. Khi người chơi đọc hết cảnh, callback hoàn thành ghi lịch sử và áp dụng kết quả, rồi tự chọn sự kiện tiếp theo theo trạng thái mới. Màn thử dùng `src/dev/fixtures/eventsFixture.ts` và `src/dev/fixtures/event-test.ink`; không cấu hình lại các sự kiện `EVT-*` trong kho truyện.
 
 `createGameStore` nhận danh sách `events` tùy chọn. Mỗi sự kiện có mã, địa điểm, ưu tiên, kiểu lặp (`once`, `daily`, `per-visit`), kết hợp (`chainable`, `exclusive`) và chính sách thời hạn (`missable`, `wait`, `required`). Có thể thêm `window` theo phút trong ngày, `weekdays` (0 = Chủ Nhật), `startsOn`, `endsBefore` và `requires` cho cờ, khoảng quan hệ hoặc các sự kiện tiên quyết. Mã cảnh/nội dung được bên gọi tra theo `activeId`, không hard-code cảnh kế tiếp trong bộ hiển thị.
 
@@ -149,15 +194,19 @@ Kiểm chứng gồm IndexedDB giả lập cho transaction/rotation, lỗi ghi v
 
 ## Di chuyển và ngủ/báo thức
 
-Trong màn **Thử lưu và tải**, chọn tuyến đường/phương tiện hoặc đặt giờ báo thức. Trước nút xác nhận luôn hiển thị tổng số phút và ngày giờ đến/thức dậy. Xem trước hay thay lựa chọn chưa làm thay đổi trạng thái hoặc tạo bản lưu.
+Trong màn `/dev` → **Thử lưu và tải**, chọn tuyến đường/phương tiện. Tại phòng thử `DEV-LOC-A` từ 21:00 đến trước 06:00, bấm **Đi ngủ**, đặt báo thức rồi **Xác nhận ngủ**. Xem trước hay thay lựa chọn chưa làm thay đổi trạng thái hoặc tạo bản lưu.
 
-Di chuyển dùng `ceil((distanceKm / speedKmh * 60) / 5) * 5`. Chỉ chấp nhận khoảng cách/tốc độ hữu hạn lớn hơn 0 và tuyến khả dụng từ địa điểm hiện tại; phương tiện phải thuộc danh sách của tuyến. Các tuyến là có hướng, cần khai báo chiều về nếu có. `src/dev/testTravel.ts` dùng hai chiều A/B dài 3 km, xe đạp 12 km/h (15 phút), đi bộ 4 km/h (45 phút); đây là dữ liệu thử, không chốt bản đồ hoặc tốc độ chính thức của truyện.
+Di chuyển dùng `ceil((distanceKm / speedKmh * 60) / 5) * 5`. Chỉ chấp nhận khoảng cách/tốc độ hữu hạn lớn hơn 0 và tuyến khả dụng từ địa điểm hiện tại; phương tiện phải thuộc danh sách của tuyến. Các tuyến là có hướng, cần khai báo chiều về nếu có. `src/dev/fixtures/travelFixture.ts` dùng hai chiều A/B dài 3 km, xe đạp 12 km/h (15 phút), đi bộ 4 km/h (45 phút); đây là dữ liệu thử, không chốt bản đồ hoặc tốc độ chính thức của truyện.
 
 Báo thức tính lần kế tiếp đồng hồ chạm giờ đã chọn. Ví dụ 23:00 → 06:00 là 420 phút qua ngày mới; 02:00 → 08:00 là 360 phút cùng ngày; 06:00 → 06:00 là 1440 phút. Ngủ không đổi địa điểm hoặc tạo lần đến mới; không có cơ chế ép ngủ theo giờ.
 
-`WorldActions(session, catalog)` cung cấp `routesFrom`, `vehiclesFor`, `previewTravel`, `previewSleep` và `confirm`. Bản xem trước được gắn với trạng thái nguồn và đóng băng. Nếu đã tải bản lưu, đổi trạng thái hoặc xác nhận cùng bản xem trước lần hai, hệ thống từ chối và yêu cầu xem lại. Lỗi ghi tự động lưu giữ nguyên trạng thái và cho phép thử lại xác nhận cũ khi trạng thái nguồn vẫn còn đúng.
+`WorldActions(session, catalog, sleepLocationIds)` cung cấp `routesFrom`, `vehiclesFor`, `previewTravel`, `previewSleep` và `confirm`. Danh sách phòng ngủ mặc định rỗng; phải truyền mã địa điểm hợp lệ để bật ngủ. Bản xem trước được gắn với trạng thái nguồn và đóng băng. Nếu đã tải bản lưu, đổi trạng thái hoặc xác nhận cùng bản xem trước lần hai, hệ thống từ chối và yêu cầu xem lại. Lỗi ghi tự động lưu giữ nguyên trạng thái và cho phép thử lại xác nhận cũ khi trạng thái nguồn vẫn còn đúng.
 
-Xác nhận dùng `SaveSession.applyResult`, ghi bản tự động lưu với giờ kết thúc rồi mới công bố địa điểm/trạng thái mới và mở sự kiện. Chỉ xét tại thời điểm kết thúc; ngủ qua một khung sự kiện không chạy cảnh giữa giấc ngủ. Trong hội thoại, minigame hoặc lúc lưu/tải, UI khóa xác nhận. Di chuyển/ngủ hiện áp dụng ngay sau khi ghi thành công, không chờ số phút ngoài đời hay thêm hoạt ảnh hành trình.
+Xác nhận di chuyển dùng `SaveSession.applyResult`, ghi giờ kết thúc rồi mới công bố trạng thái và mở sự kiện. Xác nhận ngủ bảo vệ checkpoint trước khi ngủ rồi mở mini game báo thức. Chỉ xét tại thời điểm kết thúc; ngủ qua một khung sự kiện không chạy cảnh giữa giấc ngủ. Trong hội thoại, minigame hoặc lúc lưu/tải, UI khóa xác nhận.
+
+Mini game thức dậy có vạch chạy qua lại với tốc độ cố định. Bấm **Chốt vạch** bằng chuột, cảm ứng, Space hoặc Enter; xanh dậy đúng giờ, vàng trễ 15 phút, cam 30, đỏ 60. Mỗi lượt chốt một lần rồi bấm **Thức dậy** để lưu và áp dụng tổng thời gian ngủ + trễ. Ngủ ≤4 giờ có vùng xanh rộng 8%, ≥8 giờ là 24%, nội suy tuyến tính ở giữa. Các thông số này đang dùng để thử cân bằng; chi tiết tại [SYS-002](docs/specs/systems/SYS-002-sleep-and-wake.md).
+
+`sleepAttempt`, `stopSleep`, `finishSleep`, `abortSleep` nối với cơ chế checkpoint minigame. Lỗi lưu giữ nguyên kết quả để thử ghi lại; thoát hoặc tải lại trang khôi phục trước khi ngủ. Sự kiện dùng giờ thức thực tế, không xét riêng ở giờ báo thức. Đổi màn thử rồi quay lại vẫn giữ lượt. Phần truyện hiện chưa có màn khám phá phòng nên tính năng này chỉ truy cập từ DEV.
 
 Kiểm thử bao gồm làm tròn, ba trường hợp báo thức trên, xem trước không có tác dụng phụ, bản xem trước lỗi thời, lỗi lưu, giữ mã lần đến khi ngủ, sự kiện ở giờ đến/thức dậy và khôi phục giờ thức dậy từ IndexedDB sau tải lại trang.
 
@@ -172,18 +221,18 @@ npm.cmd run preview
 
 Mở địa chỉ preview trong terminal khi đang có mạng, vào **Cài đặt** và chờ **Sẵn sàng chơi offline**. Sau đó có thể ngắt mạng, đóng các cửa sổ game rồi mở lại cùng địa chỉ bằng cùng trình duyệt/profile. Địa chỉ cần là HTTPS hoặc localhost; không mở `dist/index.html` bằng `file://`. Máy chủ preview dùng để phục vụ lần tải đầu, không cần truy cập được khi game đã đủ cache. Không cần cài ứng dụng lên màn hình chính để chơi offline.
 
-`vite-plugin-pwa` dùng `injectManifest` để đưa danh sách tệp build vào `src/offline/sw.ts`. Bộ cache gồm HTML, JS (có Ink đã biên dịch), CSS, manifest, biểu tượng và ảnh đang dùng; cấu hình cũng hỗ trợ các định dạng âm thanh/font/wasm khi được thêm vào bản build. Hiện font dùng font hệ thống, chưa có âm thanh hoặc minigame cần tải riêng. Giới hạn từng tệp là 10 MiB; nếu bổ sung tài nguyên lớn hoặc định dạng khác, phải cập nhật cấu hình và kiểm chứng lại, không bỏ qua lỗi precache.
+`vite-plugin-pwa` dùng `injectManifest` để đưa danh sách tệp build vào `src/features/offline/sw.ts`. Bộ cache gồm HTML, JS (có Ink đã biên dịch), CSS, manifest, biểu tượng và ảnh đang dùng; cấu hình cũng hỗ trợ các định dạng âm thanh/font/wasm khi được thêm vào bản build. Hiện font dùng font hệ thống, chưa có âm thanh hoặc minigame cần tải riêng. Giới hạn từng tệp là 10 MiB; nếu bổ sung tài nguyên lớn hoặc định dạng khác, phải cập nhật cấu hình và kiểm chứng lại, không bỏ qua lỗi precache.
 
 Thanh trạng thái kiểm tra từng mục trong danh sách cache lúc mở game và khi kết nối thay đổi. Chỉ báo sẵn sàng khi service worker đang điều khiển trang và mọi mục vẫn tồn tại. Nếu thiếu, kết nối mạng rồi bấm **Tải/kiểm tra nội dung offline** để tải bù và kiểm tra lại; ngắt mạng khi nội dung chưa đủ sẽ không báo sẵn sàng. Mất cache cần tải lại tài nguyên; không xóa các ô lưu IndexedDB để sửa cache.
 
 Bản cập nhật được tải ở nền và chờ, không tự reload hoặc kích hoạt cưỡng bức trong lúc chơi. Khi có thông báo bản mới, lưu tiến trình rồi đóng các cửa sổ game và mở lại để nhận phiên bản mới. Service worker mới dọn cache cũ khi kích hoạt; không chỉnh dữ liệu lưu. Đây là chính sách ban đầu cho bộ nội dung hiện có, chưa có cơ chế tải nhiều chương độc lập.
 
-`npm.cmd run test:offline` build rồi kiểm tra bản production trên cổng 5188. Edge dùng profile thử riêng: tải đủ nội dung, đóng hẳn tiến trình, mở lại cùng profile khi mạng đã ngắt, kiểm tra menu/cài đặt rồi bắt đầu EVT-003 với toàn bộ ảnh đã cache. Kiểm tra thứ hai xóa ảnh nền menu trong cache, xác nhận trạng thái chưa sẵn sàng rồi tải bù khi có mạng. `npm.cmd run test:browser` có 15 ca cho menu, EVT-003 và các màn phát triển. Kiểm tra lưu IndexedDB vẫn nằm ở `tests/saves.spec.ts`; menu game chưa nối lưu tiến trình truyện.
+`npm.cmd run test:offline` build rồi kiểm tra bản production trên cổng 5188. Edge dùng profile thử riêng: tải đủ nội dung, đóng hẳn tiến trình, mở lại cùng profile khi mạng đã ngắt, kiểm tra menu/cài đặt rồi bắt đầu EVT-003 với toàn bộ ảnh đã cache. Kiểm tra thứ hai xóa ảnh nền menu trong cache, xác nhận trạng thái chưa sẵn sàng rồi tải bù khi có mạng. `npm.cmd run test:browser` có 16 ca cho menu, EVT-003 và các màn phát triển. Kiểm tra lưu IndexedDB vẫn nằm ở `tests/saves.spec.ts`; menu game chưa nối lưu tiến trình truyện.
 
 Tham khảo cấu hình chính thức: [Vite PWA injectManifest](https://vite-pwa-org.netlify.app/guide/inject-manifest), [giới hạn precache](https://vite-pwa-org.netlify.app/guide/faq).
 
 ## Phạm vi hiện tại
 
-SYS-001, Ink + inkjs, Zustand, hệ thống xét sự kiện, lưu/tải và di chuyển/ngủ đã được người dùng duyệt. Đã bổ sung PWA/offline cho toàn bộ nội dung của bản thử hiện có, gồm kiểm tra đủ cache và tải bù. Chưa tích hợp bản đồ/tuyến đường chính thức, trò chơi minigame hoặc Phaser. Những phần đó sẽ được bổ sung theo từng bước; bộ công nghệ đã chọn vẫn được ghi tại [TECH_STACK.md](TECH_STACK.md).
+SYS-001, Ink + inkjs, Zustand, hệ thống xét sự kiện, lưu/tải và di chuyển/ngủ đã được người dùng duyệt. Đã bổ sung PWA/offline cho toàn bộ nội dung của bản thử hiện có, gồm kiểm tra đủ cache và tải bù. Đã có mini game thức dậy SYS-002 trong màn DEV, dùng React/CSS; chưa nối màn phòng vào tuyến truyện. Bản thử bản đồ dùng ảnh và thời lượng tuyến đã duyệt, mở từ menu; chưa nối mạch truyện hoặc Phaser. Bộ công nghệ đã chọn vẫn được ghi tại [TECH_STACK.md](TECH_STACK.md).
 
 Tài liệu thiết lập công cụ: [Vite Getting Started](https://vite.dev/guide/).
