@@ -47,7 +47,7 @@ export function TravelSleepPanel({ actions, world, disabled, busy, run }: Props)
         {!settingAlarm ? <button onClick={() => setSettingAlarm(true)}>Đi ngủ</button> : <>
         <label>Giờ báo thức <input type="time" required step="60" value={alarm} onChange={event => setAlarm(event.target.value)} /></label>
         {sleep ? <p data-testid="sleep-preview">Thời lượng ngủ: {sleep.durationMinutes} phút · Báo thức: {formatGameTime(sleep.arrival)}. Có thể thức trễ 0, 15, 30 hoặc 60 phút tùy kết quả.</p> : <p>Chọn giờ báo thức hợp lệ.</p>}
-        <button disabled={!sleep} onClick={() => sleep && void run(() => actions.confirm(sleep), 'Đến giờ báo thức. Chốt vạch để thức dậy.')}>Xác nhận ngủ</button>
+        <button disabled={!sleep} onClick={() => sleep && void run(() => actions.confirm(sleep), 'Đến giờ báo thức. Chốt kim để thức dậy.')}>Xác nhận ngủ</button>
         <button onClick={() => setSettingAlarm(false)}>Hủy đặt báo thức</button>
         </>}
         </> : <p>Chưa thể đi ngủ tại đây hoặc vào giờ này.</p>}

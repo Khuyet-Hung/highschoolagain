@@ -30,8 +30,8 @@ test('alarm, wake-up result, late wake save and morning sleep restriction', asyn
   await expect(page.getByRole('region', { name: 'Mini game thức dậy' })).toBeVisible()
   await expect(page.getByTestId('save-world')).toContainText('07/01/2000 · 21:55')
   await expect(page.getByRole('button', { name: 'Hoàn tất lượt thử · 5 phút, +1 quan hệ', exact: true })).toBeDisabled()
-  await page.getByRole('button', { name: 'Chốt vạch', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Chốt vạch', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Chốt kim', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Chốt kim', exact: true })).toHaveCount(0)
   const result = await page.locator('.wake-result').innerText()
   const wakeTime = /(?:06:00|06:15|06:30|07:00)/.exec(result)![0]
   await page.screenshot({ path: 'test-results/wake-up-result.png' })
@@ -59,10 +59,10 @@ test('wake-up can be aborted, survives tab switching, and reload restores bedtim
   const start = async () => {
     await page.getByRole('button', { name: 'Đi ngủ', exact: true }).click()
     await page.getByRole('button', { name: 'Xác nhận ngủ', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Chốt vạch', exact: true })).toBeEnabled()
+    await expect(page.getByRole('button', { name: 'Chốt kim', exact: true })).toBeEnabled()
   }
   await start()
-  await page.getByRole('button', { name: 'Chốt vạch', exact: true }).press('Space')
+  await page.getByRole('button', { name: 'Chốt kim', exact: true }).press('Space')
   const result = await page.locator('.wake-result').innerText()
   await page.getByRole('button', { name: 'Thử trạng thái game', exact: true }).click()
   await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()

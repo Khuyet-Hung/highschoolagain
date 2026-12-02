@@ -29,6 +29,6 @@ export function wakeResult(sleepMinutes: number, position: number): WakeResult {
 
 export const WAKE_TRAVERSE_MS = 1400
 export function wakePosition(elapsedMs: number): number {
-  const phase = Math.max(0, elapsedMs) / WAKE_TRAVERSE_MS % 2
-  return phase <= 1 ? phase : 2 - phase
+  // Wrap after each clockwise revolution instead of reversing direction.
+  return Math.max(0, elapsedMs) / WAKE_TRAVERSE_MS % 1
 }

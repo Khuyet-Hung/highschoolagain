@@ -1,15 +1,13 @@
-.wake-game { background: #141d1a; color: #f7f3e8; padding: clamp(20px, 4vw, 40px); border-radius: 14px; margin: 20px 0; }
+.wake-game { background: #181e27; color: #f7f3e8; padding: clamp(20px, 4vw, 40px); border-radius: 14px; margin: 20px 0; }
 .wake-game h3 { margin: 8px 0 16px; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
 .wake-game .wake-eyebrow { font-size: 11px; letter-spacing: .16em; color: #b7c5b5; }
-.wake-track { position: relative; height: 64px; margin: 38px 7px 30px; border-radius: 12px; background: #343d36; }
-.wake-band { position: absolute; height: 100%; display: grid; place-items: center; color: #102619; font-weight: 700; }
-.wake-band:first-child { border-radius: 12px 0 0 12px; }
-.wake-band:nth-last-child(2) { border-radius: 0 12px 12px 0; }
+.wake-clock-panel { display: grid; place-items: center; width: 100%; max-width: 392px; aspect-ratio: 392 / 260; margin: 28px auto; border-radius: 24px; background: #222831; }
+.wake-clock { position: relative; width: 50%; aspect-ratio: 1; border-radius: 50%; isolation: isolate; }
+.wake-clock::before { content: ''; position: absolute; inset: 12.5%; border-radius: 50%; background: #222831; }
 .wake-green { background: #21c468; }
-.wake-yellow { background: #e5cd55; }
-.wake-orange { background: #df8c42; }
-.wake-red { background: #bd5651; }
-.wake-marker { position: absolute; top: -12px; bottom: -12px; width: 8px; transform: translateX(-50%); border-radius: 5px; background: #fff; box-shadow: 0 0 0 2px #16251b; }
+.wake-gray { background: #596171; }
+.wake-marker { position: absolute; left: 48%; top: 7%; width: 4%; height: 43%; transform-origin: 50% 100%; border-radius: 999px; background: #fff; }
+.wake-hub { position: absolute; left: 45%; top: 45%; width: 10%; height: 10%; border-radius: 50%; background: #fff; }
 .wake-legend { display: flex; gap: 12px 24px; flex-wrap: wrap; padding: 0; list-style: none; font-size: 13px; }
 .wake-legend li { display: flex; align-items: center; gap: 8px; }
 .wake-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }

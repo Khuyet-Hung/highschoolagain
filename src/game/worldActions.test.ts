@@ -141,7 +141,8 @@ describe('wake-up minigame', () => {
     const green = wakeBands(480)[3]
     expect(wakeResult(480, green.start).delayMinutes).toBe(0)
     expect(wakeResult(480, green.end).delayMinutes).toBe(0)
-    expect([0, 1400, 2800].map(wakePosition)).toEqual([0, 1, 0])
+    expect([0, 350, 700, 1050, 1400, 1750, 2100, 2450, 2800].map(wakePosition))
+      .toEqual([0, 0.25, 0.5, 0.75, 0, 0.25, 0.5, 0.75, 0])
     expect(() => wakeResult(480, NaN)).toThrow()
   })
   it.each([[0.5, 0], [0.35, 15], [0.25, 30], [0, 60], [1, 60]])('applies position %s as %i minutes late, once, and saves the actual wake time', async (position, delay) => {

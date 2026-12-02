@@ -4,6 +4,9 @@ import { addMinutes, formatGameTime } from '../../game/gameTime'
 import { wakeBands, wakePosition } from '../../game/sleep'
 import './alarm-clock.css'
 
+// Place the target in the upper-right quarter of the clock face.
+const handAngle = (position: number) => position * 360 - 115
+
 interface Props {
   attempt: SleepAttempt
   disabled: boolean
@@ -26,7 +29,7 @@ export function AlarmClockGame({ attempt, disabled, onStop, onFinish, onAbort }:
       if (!document.hidden) {
         if (last !== undefined) elapsed.current += now - last
         position.current = wakePosition(elapsed.current)
-        marker.current?.style.setProperty('left', `${position.current * 100}%`)
+        marker.current?.style.setProperty('transform', `rotate(${handAngle(position.current)}deg)`)
         last = now
       } else last = undefined
       frame = requestAnimationFrame(tick)
@@ -36,26 +39,26 @@ export function AlarmClockGame({ attempt, disabled, onStop, onFinish, onAbort }:
     frame = requestAnimationFrame(tick)
     return () => { cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', pause) }
   }, [result, disabled])
-  const bands = wakeBands(attempt.preview.durationMinutes)
+  const target = wakeBands(attempt.preview.durationMinutes).find(band => band.zone === 'green')!
   return <section className="wake-game" aria-label="Mini game thức dậy">
     <p className="wake-eyebrow">ĐỒNG HỒ BÁO THỨC</p>
     <h3>Đến giờ thức dậy</h3>
     <p>Báo thức: {formatGameTime(attempt.preview.arrival)} · Ngủ dự kiến {Math.floor(attempt.preview.durationMinutes / 60)} giờ {attempt.preview.durationMinutes % 60} phút.</p>
-    <p id="wake-instructions">Nhấn khi vạch vào vùng xanh để dậy đúng giờ. Chỉ chốt một lần.</p>
-    <div className="wake-track" aria-hidden="true">
-      {bands.map((band, index) => <span key={index} className={`wake-band wake-${band.zone}`} style={{ left: `${band.start * 100}%`, width: `${(band.end - band.start) * 100}%` }}>{band.zone === 'green' ? '✓' : ''}</span>)}
-      <span ref={marker} className="wake-marker" style={{ left: `${(result?.position ?? position.current) * 100}%` }} />
+    <p id="wake-instructions">Nhấn khi kim chỉ vào cung xanh để dậy đúng giờ. Chỉ chốt một lần.</p>
+    <div className="wake-clock-panel">
+      <div className="wake-clock" aria-hidden="true" style={{ background: `conic-gradient(from -115deg, #596171 0% ${target.start * 100}%, #21c468 ${target.start * 100}% ${target.end * 100}%, #596171 ${target.end * 100}% 100%)` }}>
+        <span ref={marker} className="wake-marker" style={{ transform: `rotate(${handAngle(result?.position ?? position.current)}deg)` }} />
+        <span className="wake-hub" />
+      </div>
     </div>
     <ul className="wake-legend">
-      <li><i className="wake-green" />Xanh: đúng giờ</li>
-      <li><i className="wake-yellow" />Vàng: +15 phút</li>
-      <li><i className="wake-orange" />Cam: +30 phút</li>
-      <li><i className="wake-red" />Đỏ: +60 phút</li>
+      <li><i className="wake-green" />Cung xanh: đúng giờ</li>
+      <li><i className="wake-gray" />Ngoài cung xanh: trễ 15, 30 hoặc 60 phút; càng xa càng trễ.</li>
     </ul>
     {result ? <>
       <p className="wake-result" role="status">{result.delayMinutes === 0 ? 'Dậy đúng giờ!' : `Ngủ nướng thêm ${result.delayMinutes} phút.`} Thức dậy: {formatGameTime(addMinutes(attempt.preview.arrival, result.delayMinutes))}</p>
       <button disabled={disabled} onClick={onFinish}>Thức dậy</button>
-    </> : <button ref={stopButton} className="wake-stop" disabled={disabled} aria-describedby="wake-instructions" onKeyDown={event => { if (event.repeat) event.preventDefault() }} onClick={() => onStop(position.current)}>Chốt vạch</button>}
+    </> : <button ref={stopButton} className="wake-stop" disabled={disabled} aria-describedby="wake-instructions" onKeyDown={event => { if (event.repeat) event.preventDefault() }} onClick={() => onStop(position.current)}>Chốt kim</button>}
     <button className="wake-abort" disabled={disabled} onClick={onAbort}>Thoát · trở lại trước khi ngủ</button>
   </section>
 }
