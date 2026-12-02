@@ -9,9 +9,10 @@ interface Props {
   cameras: Readonly<Record<string, Camera>>
   config: PlaybackConfig
   onComplete?: () => void
+  presentation?: 'development' | 'game'
 }
 
-export function InkScenePlayer({ json, scene, cameras, config, onComplete }: Props) {
+export function InkScenePlayer({ json, scene, cameras, config, onComplete, presentation }: Props) {
   const [session] = useState(() => {
     try {
       const runtime = new InkSession(json, scene.initialCamera, cameras)
@@ -34,5 +35,5 @@ export function InkScenePlayer({ json, scene, cameras, config, onComplete }: Pro
     } catch (cause) { setError(String(cause)) }
   }
   if (error || !definition) return <div className="ink-error" role="alert">Không chạy được kịch bản Ink: {error}</div>
-  return <ScenePlayer key={revision} scene={definition} config={config} onChoose={choose} onComplete={onComplete} />
+  return <ScenePlayer key={revision} scene={definition} config={config} onChoose={choose} onComplete={onComplete} presentation={presentation} />
 }

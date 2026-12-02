@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('movement preview changes by vehicle, then arrival is saved before the event', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
   await expect(page.getByTestId('travel-preview')).toContainText('15 phút')
@@ -19,7 +19,7 @@ test('movement preview changes by vehicle, then arrival is saved before the even
 })
 
 test('alarm preview, next-day sleep and equal-time 24-hour sleep persist correctly', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
   await expect(page.getByTestId('sleep-preview')).toContainText('485 phút')

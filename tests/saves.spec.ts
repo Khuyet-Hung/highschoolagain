@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { test, expect } from '@playwright/test'
 
 async function openSaves(page: import('@playwright/test').Page) {
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: 'Thử lưu và tải', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Kho lưu đã sẵn sàng')
 }

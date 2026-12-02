@@ -13,6 +13,19 @@ npm.cmd run dev
 
 Mở địa chỉ Vite in ra trong terminal. Trên PowerShell dùng `npm.cmd` nếu máy chặn thực thi `npm.ps1`.
 
+## Menu game
+
+Trang gốc `/` là menu chính theo mẫu v001 đã chọn: nền sân trường màu nước, tiêu đề serif, menu xanh/kem. Chữ và nút là HTML tương tác trên nền WebP sạch, khung 16:9 tự vừa màn hình.
+
+- **Bắt đầu** mở EVT-003 bằng giao diện chơi không có thanh preview/căn bố cục. Kết thúc phần nội dung hiện có là “Còn tiếp.”, có nút về menu; chưa nối EVT-004 hoặc lưu tiến trình truyện.
+- **Tiếp tục** bị khóa và **Tải game** báo trống vì chưa có bộ lưu tiến trình cho phần truyện này; không đọc hoặc dùng lẫn dữ liệu DEV.
+- **Cài đặt** lưu tốc độ chữ và bật/tắt âm thanh trong localStorage; hiện chưa có nhạc nền. Trạng thái và tải/kiểm tra offline nằm trong cài đặt.
+- **Giới thiệu**, đóng hộp thoại bằng Escape, icon âm thanh và toàn màn hình có thể dùng trực tiếp. Trình duyệt quyết định có cho phép fullscreen hay không.
+
+Màn thử kỹ thuật được chuyển sang `/dev` khi chạy Vite dev. Bản build chỉ có giao diện game; mã và tài nguyên chỉ dùng DEV không được đóng gói. Các hướng dẫn thử SYS-001/Ink/trạng thái/sự kiện/lưu phía dưới áp dụng sau khi mở `/dev`.
+
+Menu: `src/ui/GameApp.tsx`, `src/ui/menu.css`; điều hướng game/phát triển: `src/App.tsx`; công cụ phát triển: `src/dev/DevApp.tsx`.
+
 ## Bản thử EVT-003 — nhìn thấy Phương Anh
 
 Chọn **Thử cảnh Phương Anh**, hoặc mở `/?scene=evt003` trên địa chỉ Vite. **Chạy kịch bản EVT-003** phát nội tâm đã duyệt, dịch khung nhìn sau câu “Mà thôi đi.” rồi kết thúc ở trạng thái Hưng còn ngẩn ngơ. Bản thử chưa nối EVT-004, chưa gắn lịch sự kiện hoặc lưu tiến trình chơi.
@@ -157,7 +170,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Mở địa chỉ preview trong terminal khi đang có mạng, chờ **Sẵn sàng chơi offline**. Sau đó có thể ngắt mạng, đóng các cửa sổ game rồi mở lại cùng địa chỉ bằng cùng trình duyệt/profile. Địa chỉ cần là HTTPS hoặc localhost; không mở `dist/index.html` bằng `file://`. Máy chủ preview dùng để phục vụ lần tải đầu, không cần truy cập được khi game đã đủ cache. Không cần cài ứng dụng lên màn hình chính để chơi offline.
+Mở địa chỉ preview trong terminal khi đang có mạng, vào **Cài đặt** và chờ **Sẵn sàng chơi offline**. Sau đó có thể ngắt mạng, đóng các cửa sổ game rồi mở lại cùng địa chỉ bằng cùng trình duyệt/profile. Địa chỉ cần là HTTPS hoặc localhost; không mở `dist/index.html` bằng `file://`. Máy chủ preview dùng để phục vụ lần tải đầu, không cần truy cập được khi game đã đủ cache. Không cần cài ứng dụng lên màn hình chính để chơi offline.
 
 `vite-plugin-pwa` dùng `injectManifest` để đưa danh sách tệp build vào `src/offline/sw.ts`. Bộ cache gồm HTML, JS (có Ink đã biên dịch), CSS, manifest, biểu tượng và ảnh đang dùng; cấu hình cũng hỗ trợ các định dạng âm thanh/font/wasm khi được thêm vào bản build. Hiện font dùng font hệ thống, chưa có âm thanh hoặc minigame cần tải riêng. Giới hạn từng tệp là 10 MiB; nếu bổ sung tài nguyên lớn hoặc định dạng khác, phải cập nhật cấu hình và kiểm chứng lại, không bỏ qua lỗi precache.
 
@@ -165,7 +178,7 @@ Thanh trạng thái kiểm tra từng mục trong danh sách cache lúc mở gam
 
 Bản cập nhật được tải ở nền và chờ, không tự reload hoặc kích hoạt cưỡng bức trong lúc chơi. Khi có thông báo bản mới, lưu tiến trình rồi đóng các cửa sổ game và mở lại để nhận phiên bản mới. Service worker mới dọn cache cũ khi kích hoạt; không chỉnh dữ liệu lưu. Đây là chính sách ban đầu cho bộ nội dung hiện có, chưa có cơ chế tải nhiều chương độc lập.
 
-`npm.cmd run test:offline` build rồi kiểm tra bản production trên cổng 5188. Edge dùng profile thử riêng: tải đủ nội dung/lưu game, đóng hẳn tiến trình, mở lại cùng profile khi mạng đã ngắt, tải bản lưu và tiếp tục Ink/ngủ/tự động lưu. Kiểm tra thứ hai xóa một ảnh trong cache, xác nhận trạng thái chưa sẵn sàng rồi tải bù khi có mạng. `npm.cmd run test:browser` tiếp tục kiểm tra 11 luồng hiện có trên dev server.
+`npm.cmd run test:offline` build rồi kiểm tra bản production trên cổng 5188. Edge dùng profile thử riêng: tải đủ nội dung, đóng hẳn tiến trình, mở lại cùng profile khi mạng đã ngắt, kiểm tra menu/cài đặt rồi bắt đầu EVT-003 với toàn bộ ảnh đã cache. Kiểm tra thứ hai xóa ảnh nền menu trong cache, xác nhận trạng thái chưa sẵn sàng rồi tải bù khi có mạng. `npm.cmd run test:browser` có 15 ca cho menu, EVT-003 và các màn phát triển. Kiểm tra lưu IndexedDB vẫn nằm ở `tests/saves.spec.ts`; menu game chưa nối lưu tiến trình truyện.
 
 Tham khảo cấu hình chính thức: [Vite PWA injectManifest](https://vite-pwa-org.netlify.app/guide/inject-manifest), [giới hạn precache](https://vite-pwa-org.netlify.app/guide/faq).
 

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('SYS-001: assets, input lock, fixed dialogue, restart and completion', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/')
+  await page.goto('/dev')
   const scene = page.locator('.scene')
   const next = page.getByRole('button', { name: /Hiện hết câu|Tiếp tục|Đang chuyển/ })
   await expect(next).toBeVisible()
@@ -37,7 +37,7 @@ test('SYS-001: assets, input lock, fixed dialogue, restart and completion', asyn
 })
 
 test('zero-duration camera and fresh reload work without a transition event', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: /Hiện hết câu|Tiếp tục/ }).waitFor()
   await page.getByRole('slider', { name: 'Thời lượng chuyển khung nhìn' }).fill('0')
   await page.getByRole('button', { name: /Hiện hết câu|Tiếp tục/ }).click()

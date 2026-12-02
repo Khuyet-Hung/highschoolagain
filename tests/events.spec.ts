@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('events start automatically, chain through Ink, defer exclusive events and lock visits', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: 'Thử hệ thống sự kiện', exact: true }).click()
   const status = page.getByTestId('active-event')
   await expect(status).toContainText('Tự do')

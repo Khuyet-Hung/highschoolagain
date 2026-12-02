@@ -8,10 +8,11 @@ interface Props {
   onComplete?: () => void
   onChoose?: (index: number) => void
   layoutOnly?: boolean
+  presentation?: 'development' | 'game'
 }
 
 // A new scene/session must be mounted with a new key. Transient UI is never saved.
-export function ScenePlayer({ scene, config, onComplete, onChoose, layoutOnly = false }: Props) {
+export function ScenePlayer({ scene, config, onComplete, onChoose, layoutOnly = false, presentation = 'development' }: Props) {
   const [state, dispatch] = useReducer(
     (current: ReturnType<typeof startScene>, action: Parameters<typeof reducePlayback>[2]) => reducePlayback(scene, current, action),
     scene, startScene,
@@ -58,7 +59,7 @@ export function ScenePlayer({ scene, config, onComplete, onChoose, layoutOnly = 
   const moving = state.phase === 'moving'
 
   return (
-    <section className="scene" aria-label={scene.label ?? 'Cảnh thử hệ thống thoại'} data-scene={scene.id} data-phase={state.phase}>
+    <section className={`scene ${presentation === 'game' ? 'game-scene' : ''}`} aria-label={scene.label ?? 'Cảnh thử hệ thống thoại'} data-scene={scene.id} data-phase={state.phase}>
       <div className="world" aria-hidden="true" style={{
         transform: `translate(${state.camera.x}%, ${state.camera.y}%) scale(${state.camera.scale})`,
         transition: assets === 'ready' && moving ? `transform ${cameraMs}ms ease-in-out` : 'none',
@@ -68,7 +69,7 @@ export function ScenePlayer({ scene, config, onComplete, onChoose, layoutOnly = 
       {assets === 'loading' && <div className="scene-message" role="status">Đang tải hình ảnh…</div>}
       {assets === 'error' && <div className="scene-message" role="alert">Không tải được hình ảnh. <button onClick={() => setAttempt(attempt + 1)}>Thử lại</button></div>}
       {assets === 'ready' && <>
-        <div className="scene-label">{scene.label ?? 'SYS-001 · Cảnh thử kỹ thuật'}</div>
+        {presentation === 'development' && <div className="scene-label">{scene.label ?? 'SYS-001 · Cảnh thử kỹ thuật'}</div>}
         {!layoutOnly && <div className="dialogue" aria-busy={moving}>
           {dialogue?.kind === 'speech' && <div className="speaker">{dialogue.speaker}</div>}
           <p className="dialogue-text">{dialogue ? characters(dialogue.text).slice(0, state.visible).join('') : moving ? '' : choices ? 'Chọn một phương án để tiếp tục.' : scene.completionText ?? 'Đã kết thúc cảnh thử.'}</p>

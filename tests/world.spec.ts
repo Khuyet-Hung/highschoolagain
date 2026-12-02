@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('world state: midnight, visits, relationships, flags, tab persistence and reset', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/dev')
   await page.getByRole('button', { name: 'Thử trạng thái game', exact: true }).click()
   const time = page.getByTestId('world-time')
   await expect(time).toContainText('01/01/2000')

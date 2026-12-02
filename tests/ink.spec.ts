@@ -4,7 +4,7 @@ for (const branch of ['A', 'B']) {
   test(`Ink: branch ${branch}, camera lock, reset`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto('/')
+    await page.goto('/dev')
     await page.getByRole('button', { name: 'Thử kịch bản Ink' }).click()
     const scene = page.locator('.scene')
     const advance = page.locator('.advance')
